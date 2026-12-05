@@ -1,0 +1,19 @@
+# dependencies / test artefacts
+node_modules/
+package-lock.json
+extracted.txt
+
+# source textbook (copyright — not redistributed)
+Textbook PDF.pdf
+*.pdf
+
+# OS
+Thumbs.db
+.DS_Store
+
+# older modular version (superseded by the single-file index.html)
+app.js
+styles.css
+data_cards.js
+data_cards2.js
+data_answers.js
