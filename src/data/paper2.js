@@ -1,6 +1,14 @@
 /* Paper 2 materials. */
 const dysonImage = 'assets/dyson-1919.jpg';
 
+const manchuriaPractice = {
+  provenance: 'League of Nations, Lytton Commission, Report of the Commission of Enquiry · 1 October 1932, chapter VI, p. 97',
+  excerpt: 'For this reason, the present regime cannot be considered to have been called into existence by a genuine and spontaneous independence movement.',
+  url: 'https://en.wikisource.org/wiki/Page:League_of_Nations-Appeal_by_the_Chinese_Government.pdf/95',
+  question: 'What is the commission’s main message about the creation of Manchukuo? Explain your answer using a detail from the source and your knowledge of the crisis.',
+  model: 'The commission argues that Manchukuo owed its existence to Japanese intervention. By rejecting the idea of a “genuine and spontaneous” movement, it challenges the claim that the people of Manchuria created the state on their own. After the Mukden Incident in September 1931, Japanese troops occupied Manchuria. Manchukuo was then established under Japanese control in 1932, which supports the commission’s judgement.'
+};
+
 /* Abyssinia source pack: [letter, provenance, text]. */
 const sources = [
   [

@@ -7,6 +7,18 @@ function versaillesPaper(){
  <details><summary>Read Sources A–F</summary><div class="event-body tiles">${versaillesSources.map(([id,prov,excerpt])=>`<article class="panel source"><strong>Source ${id}</strong><span class="mono">${E(prov)}</span>${id==='C'?`<img class="cartoon" src="${dysonImage}" alt="${E(excerpt)}">`:''}<p>${E(excerpt)}</p></article>`).join('')}</div></details>
  ${versaillesMock.map(([part,mark,q,answer,levels])=>`<details><summary>Part (${part}) · ${mark} marks</summary><div class="event-body"><p><strong>${E(q)}</strong></p>${exercise('ves-'+part,'Write your answer',answer)}<details><summary>Mark scheme and examples</summary><div class="event-body">${ladder(levels)}</div></details></div></details>`).join('')}`);
 }
+function manchuriaSource(){
+ const {provenance,excerpt,url,question,model}=manchuriaPractice;
+ return block('Manchuria source (League — skills practice)',`
+ <article class="panel source">
+  <h4>The creation of Manchukuo</h4>
+  <span class="mono">${E(provenance)}</span>
+  <p>The League sent the Lytton Commission to investigate after Japan began occupying Manchuria in 1931. In the extract, “the present regime” refers to the government of Manchukuo.</p>
+  <p><q>${E(excerpt)}</q></p>
+  <p><a href="${E(url)}">Read page 97 of the Lytton Report</a></p>
+ </article>
+ <div class="panel">${exercise('manchuria',question,model)}</div>`);
+}
 let step = 0;
 function paper2(){
  const [name,letter,prompt,model]=drills[step];
@@ -17,6 +29,7 @@ function paper2(){
  block('Before you answer — interrogate the provenance',`<div class="panel">${textList(provenanceChecks,'ol')}</div>`)+
  block('Versailles context bank — dates that explain purpose',`<div class="panel"><p class="muted">“Why was this published at this time?” is answered with the date. Learn these and match each source to its moment.</p>${defs(versaillesContext)}</div>`)+
  versaillesPaper()+
+ manchuriaSource()+
  block('Skill drills — PRICY and WHIRL',`<p><strong>PRICY</strong> — Purpose · Reliability · Interpretation · Context · Your knowledge / audience. <strong>WHIRL</strong> — What it shows · How much information · Is it reliable · Relate · Link (evaluate). These drills use the Abyssinia pack below.</p><div class="panel section"><span class="meta muted">Step ${step+1} of ${drills.length}</span><h3>${E(name)}</h3><p>${E(prompt)}</p><div class="controls"><button data-do="step-back" ${step===0?'disabled':''}>Previous</button><button data-do="try" aria-expanded="false">Try it</button><button data-do="step-next" ${step===drills.length-1?'disabled':''}>Next</button></div><div id="try" class="section" hidden>${sourceTile(letter)}${exercise('step','Your response',model)}</div></div>`)+
  block('Abyssinia source pack (League — skills practice)',`<p class="muted">The textbook’s own extracts (Sources 1, 3, 4, 6, 7 and 8), quoted verbatim.</p><div class="tiles section">${sources.map(s=>sourceTile(s[0])).join('')}</div>`)+
  block('Abyssinia question types — models and level examples',p2.map(([name,q,a,l],i)=>fold(name,`<p><strong>${E(q)}</strong></p><p>${E(p2Instructions[i])}</p>${exercise('abys-'+i,'Your answer',a)}<div class="comparison">${panel(i===4?'Level 4 model':'Model answer',`<p class="model-text">${E(a)}</p>`)}${panel('Level bands',ladder(l))}</div>`)).join(''));
