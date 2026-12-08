@@ -79,6 +79,13 @@ bank.forEach((m, i) => {
 for (const f of focusIds) for (const p of ['a', 'b', 'c'])
   if (p !== 'a' && !bank.some(m => m.focus === f && m.part === p) && !(p === 'b' && f === 'v4')) problems.push(`coverage: no part (${p}) question for focus ${f}`);
 if (get('p2').length !== get('p2Instructions').length) problems.push('p2 and p2Instructions must have the same length');
+for (const pack of get('paper2Packs')) {
+  const letters = pack.sources.map(([letter]) => letter).join('');
+  if (letters !== 'ABCDEF') problems.push(`Paper 2 ${pack.name}: expected sources A–F in order`);
+  for (const [name, letter] of pack.drills) {
+    if (!letters.includes(letter)) problems.push(`Paper 2 ${pack.name} drill ${name}: unknown source "${letter}"`);
+  }
+}
 
 /* ---------- render every page ---------- */
 const pages = get('App').pages;
@@ -88,6 +95,10 @@ for (const p of pages) {
     if (typeof out !== 'string' || out.length < 200) problems.push(`page ${p.id}: render returned too little`);
     if (debug === p.id) console.log(out);
     if (/\$\{|undefined|\[object Object\]/.test(out.replace(/<textarea[^]*?<\/textarea>/g, ''))) problems.push(`page ${p.id}: output contains "undefined", "[object Object]" or an unexpanded template`);
+    if (p.id === 'paper2' && !(/id="manchuria-source"[\s\S]*id="abyssinia-source"/.test(out) &&
+        !/Versailles (practice paper|context bank)/.test(out))) {
+      problems.push('Paper 2 should show Manchuria above Abyssinia and focus on those two topics');
+    }
   } catch (e) { problems.push(`page ${p.id}: ${e.stack.split('\n').slice(0, 2).join(' ')}`); }
 }
 // Render every Paper 1 question and both topics' notes.

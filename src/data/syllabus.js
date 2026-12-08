@@ -27,7 +27,6 @@ const syllabusMeta = {
     ['Discuss', 'Write about issue(s) or topic(s) in depth in a structured way.'],
     ['How far do you agree …?', 'Not a formal command word but the standard Part (c) form: argue both sides and reach a reasoned judgement on the extent.']
   ],
-  prescribed: ['Mar 2027 (India): Was the Treaty of Versailles fair?', 'Jun 2027: USSR control over Eastern Europe', 'Nov 2027: Was the Treaty of Versailles fair?', 'Mar & Nov 2028: Who was to blame for the Cold War?', 'Jun 2028: Hitler’s foreign policy and 1939'],
   scopeNote: 'The textbook chapter is titled “Were the peace treaties of 1919–23 fair?” (an older syllabus wording). The current key question is about the Treaty of Versailles only. The other treaties (Saint-Germain, Trianon, Neuilly, Sèvres, Lausanne) remain on the event cards as context and comparison, but questions will be set on Versailles.'
 };
 

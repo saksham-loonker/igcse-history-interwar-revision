@@ -8,12 +8,11 @@ aligned to the **2024–26 and 2027–28 syllabuses**:
 2. **To what extent was the League of Nations a success?** — organisation and membership, peacekeeping in the 1920s
    (Vilna, Åland, Corfu, Bulgaria), humanitarian work, and the Depression, Manchuria and Abyssinia.
 
-> **Exam note:** *Was the Treaty of Versailles fair?* is the Paper 2 prescribed source topic for **November 2027**
-> (and March 2027 in India). The Paper 2 page puts the Versailles practice paper and context bank first.
+Paper 2 source practice here covers **Manchuria and Abyssinia**.
 
 ## Use it
 
-- **Offline single file:** open `IGCSE_History_Revision.html` — everything (styles, scripts, cartoon) is inlined.
+- **Offline single file:** open `IGCSE_History_Revision.html` to use the revision material without a connection.
 - **Development version:** open `index.html` — it loads the files in `src/` directly. No server or install needed.
 
 ## What's inside
@@ -24,7 +23,7 @@ aligned to the **2024–26 and 2027–28 syllabuses**:
 | Event cards · Mindmap · Timeline · Link maps | 49 event cards with ranked causes/consequences, causal chains, comparison pairs and a judgement bank |
 | Exam technique | Papers, AO weightings, command words, level descriptors, eight analytical moves, sentence upgrades, paragraph anatomy, planning, must-know facts |
 | Paper 1 | 37 questions (a/b/c) covering every focus point, each with a 2-minute plan, a top-level model answer (annotated by AO), why it works, a weaker answer and the level ladder |
-| Paper 2 | Six question types with frames and traps, provenance checks, the Versailles context bank, a full Versailles practice paper, PRICY/WHIRL drills and the Abyssinia pack |
+| Paper 2 | Manchuria and Abyssinia source packs with practice questions, model answers, level examples, provenance checks and PRICY/WHIRL drills |
 | Self-test | Shuffled questions (filter by part), self-assessment against level criteria, trend chart |
 | Reference · Timer | Fourteen Points, every Versailles clause, phrase banks, textbook source index; exam-pace timer |
 
@@ -39,7 +38,8 @@ src/data/               pure content — edit these to change what the app teach
   links.js              causal edges, topic metadata (pairs, chains), judgement bank
   syllabus.js           key questions, focus points + argued notes, AOs, command words, analytical moves
   paper1.js             technique, level ladders and the Paper 1 question bank (schema documented at the top)
-  paper2.js             source packs, question types, Versailles context bank, practice paper
+  paper2-manchuria.js   Manchuria primary sources, context, questions and drills
+  paper2.js             Abyssinia sources, questions and drills, plus shared Paper 2 guidance
   reference.js          Fourteen Points, treaty clauses, starters, must-know facts, checklist
 src/js/core.js          state, storage, HTML helpers, page/action registry
 src/js/pages/*.js       one file per page; each calls registerPage() and registerAction()

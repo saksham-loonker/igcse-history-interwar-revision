@@ -65,6 +65,7 @@ function showNav() {
   nav.innerHTML = App.pages.filter(p => p.nav !== false).map(p => `<button data-view="${p.id}" ${p.id === view ? 'aria-current="page"' : ''}>${E(p.label)}</button>`).join('');
   topicSelect.innerHTML = Object.entries(topics).map(([id, t]) => `<option value="${id}">${E(t.title)}</option>`).join('');
   topicSelect.value = topic;
+  topicSelect.hidden = view === 'paper2';
 
   const current = nav.querySelector('[aria-current=page]');
   if (!current || nav.scrollWidth <= nav.clientWidth) return;

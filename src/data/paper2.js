@@ -1,13 +1,4 @@
 /* Paper 2 materials. */
-const dysonImage = 'assets/dyson-1919.jpg';
-
-const manchuriaPractice = {
-  provenance: 'League of Nations, Lytton Commission, Report of the Commission of Enquiry · 1 October 1932, chapter VI, p. 97',
-  excerpt: 'For this reason, the present regime cannot be considered to have been called into existence by a genuine and spontaneous independence movement.',
-  url: 'https://en.wikisource.org/wiki/Page:League_of_Nations-Appeal_by_the_Chinese_Government.pdf/95',
-  question: 'What is the commission’s main message about the creation of Manchukuo? Explain your answer using a detail from the source and your knowledge of the crisis.',
-  model: 'The commission argues that Manchukuo owed its existence to Japanese intervention. By rejecting the idea of a “genuine and spontaneous” movement, it challenges the claim that the people of Manchuria created the state on their own. After the Mukden Incident in September 1931, Japanese troops occupied Manchuria. Manchukuo was then established under Japanese control in 1932, which supports the commission’s judgement.'
-};
 
 /* Abyssinia source pack: [letter, provenance, text]. */
 const sources = [
@@ -117,7 +108,7 @@ const p2 = [
       [
         "4–5",
         "Explains a substantial use or limitation and supports it.",
-        "E shows the members would not combine their armed forces, which explains the failure."
+        "E blames Britain and France. Their failure to extend sanctions to oil supports the historian?s judgement."
       ],
       [
         "2–3",
@@ -216,203 +207,6 @@ const drills = [
   ]
 ];
 
-/* Versailles source pack (prescribed topic). */
-const versaillesSources = [
-  [
-    "A",
-    "Georges Clemenceau to the Paris Peace Conference, 16 June 1919 · textbook Source 1",
-    "The conduct of Germany is almost unexampled in human history ... not less than seven million dead lie buried in Europe, while more than twenty million others carry upon them the evidence of wounds and sufferings, because Germany saw fit to gratify her lust for tyranny by resort to war. ... Justice, therefore, is the only possible basis for the settlement of the accounts of this terrible war."
-  ],
-  [
-    "B",
-    "David Lloyd George to the House of Commons, 16 April 1919 · textbook Source 4",
-    "We want a peace which will be just, but not vindictive. We want a stern peace because the occasion demands it. The crime demands it. But its severity must be designed, not to gratify vengeance, but to vindicate justice. ... Above all, we want to protect the future against a repetition of the horrors of this War."
-  ],
-  [
-    "C",
-    "Will Dyson, Daily Herald, 13 May 1919 · textbook Fig. 1.13, description of the cartoon",
-    "Clemenceau and other leaders stand together. A small child is crying beside a pillar. Clemenceau remarks that he thinks he can hear a child weeping."
-  ],
-  [
-    "D",
-    "President Raymond Poincaré, memorandum to the Paris Peace Conference, 1919 · textbook Source 11",
-    "Germany is supposedly going to undertake to have neither troops nor fortresses on the left bank and within a zone extending 50 kilometres east of the Rhine. But the Treaty does not provide for any permanent supervision of troops and armaments on the left bank any more than elsewhere in Germany. ... We can thus have no guarantee that after ... fifteen years and the evacuation of the left bank, the Germans will not filter troops by degrees into this district."
-  ],
-  [
-    "E",
-    "Edward M. House, private diary, June 1919 · textbook Source 12",
-    "To those who are saying that the Treaty is bad ... I feel like admitting it. But I would also say in reply that empires cannot be shattered and new states raised upon their ruins without disturbance. To create new boundaries is always to create new troubles. The one follows the other. While I should have preferred a different peace, I doubt whether it could have been made."
-  ],
-  [
-    "F",
-    "German member of the Reichstag, 1919 · textbook Source 8",
-    "The criminal madness of this peace will drain Germany’s national life-blood. It is a shameless blow in the face of common sense. It is inflicting the deepest wounds on us Germans as our world lies in wreckage about us."
-  ]
-];
-
-/* Versailles practice paper: [part, marks, question, model, levels]. */
-const versaillesMock = [
-  [
-    "a",
-    7,
-    "Study Sources A and B. How far do these two sources agree? Explain your answer using details of the sources.",
-    "A and B agree that the scale of wartime suffering justified a firm settlement. A points to the numbers killed or wounded and argues that justice requires consequences; B also thinks the wartime crimes call for a severe peace. They differ in their emphasis. A makes answering for what Germany did the starting point, whereas B expressly warns against making revenge the object of the treaty and puts the prevention of another war first. The difference is in the test each leader applies to severity.",
-    [
-      [
-        "Level 5 · 7",
-        "Compares the main messages and supports the comparison.",
-        "A justifies severity as justice for deaths and injuries, while B measures severity against preventing the next war and warns against revenge."
-      ],
-      [
-        "Level 4 · 5–6",
-        "Compares relevant similarities and differences of detail.",
-        "Both refer to the suffering of the war. A gives deaths and injuries as reasons for justice, whereas B speaks of preventing a repeat of the horrors."
-      ],
-      [
-        "Level 3 · 3–4",
-        "Compares a relevant similarity or difference of detail.",
-        "Both say the damage caused by the war matters when setting the terms."
-      ],
-      [
-        "Level 2 · 2",
-        "Compares origins or claims a difference based only on a detail appearing in one source.",
-        "A is a French speech to the conference and B is a British speech to MPs."
-      ],
-      [
-        "Level 1 · 1",
-        "Attempts a comparison without making a valid match.",
-        "One is about Britain and the other is about Parliament."
-      ],
-      ["Level 0 · 0", "No creditable response.", "Both have dates."]
-    ]
-  ],
-  [
-    "b",
-    8,
-    "Study Source C. Why was this cartoon published in May 1919? Explain using details of the source and your knowledge.",
-    "C was published while the proposed German terms were becoming public and before the treaty was signed. Dyson wanted Daily Herald readers to question the peacemakers’ claim that a severe treaty would make Europe safe. The child represents a generation that might have to fight again and is left crying while the negotiators walk away. Clemenceau notices the sound without responding to the child’s predicament. That makes the leaders look careless about future consequences. The cartoon was a warning that terms imposed on Germany could create resentment and make another conflict more likely.",
-    [
-      [
-        "Level 5 · 8",
-        "Explains the intended effect on contemporary readers, connecting content to the moment of publication.",
-        "Dyson used the child in C to persuade readers in May 1919 to question draft terms that could leave a new generation facing war."
-      ],
-      [
-        "Level 4 · 6–7",
-        "Explains the author’s purpose using evidence from what appears in the source.",
-        "By showing the leaders walk away from a crying child, Dyson wants readers to doubt how much they care about the next generation."
-      ],
-      [
-        "Level 3 · 4–5",
-        "Explains an appropriate message using source detail.",
-        "The cartoon suggests the settlement carries a future danger because the child representing the next generation is crying."
-      ],
-      [
-        "Level 2 · 2–3",
-        "Gives relevant circumstances or a surface reading without connecting them to the publication’s purpose.",
-        "The Allies were negotiating terms for Germany in Paris."
-      ],
-      ["Level 1 · 1", "Copies or describes a feature.", "There is a crying child."],
-      ["Level 0 · 0", "No creditable response.", "It looks old."]
-    ]
-  ],
-  [
-    "c",
-    8,
-    "Study Sources D and E. Does Source D make Source E surprising? Explain using details of the sources and your knowledge.",
-    "D makes E seem surprising at first because Poincaré sees a serious weakness in a particular safeguard, while House thinks that trying to negotiate a better peace might not have worked. Poincaré fears Germany could send troops into the Rhineland after the occupation ended. House focuses on the practical problem of drawing new boundaries after empires collapsed. The apparent difference is understandable. As president of a country invaded in 1870 and 1914, Poincaré had reason to press negotiators for lasting military protection. In a private diary House could acknowledge faults while judging the settlement as a whole. D makes House’s acceptance of the compromise striking, but it does not make it surprising that he regarded compromise as necessary.",
-    [
-      [
-        "Level 6 · 8",
-        "Tests whether the difference is surprising through contextual evaluation of both sources.",
-        "D’s demand for durable protection reflects France’s exposed frontier. E is a private assessment of the practical alternatives, so its acceptance of flawed terms is compatible with knowing their weaknesses."
-      ],
-      [
-        "Level 5 · 7",
-        "Explains surprise or lack of surprise by evaluating one source in context.",
-        "Poincaré was pressing negotiators to protect a country invaded in 1914. His focus on future occupation therefore makes House’s broader outlook less surprising."
-      ],
-      [
-        "Level 4 · 5–6",
-        "Compares relevant messages and links them to surprise.",
-        "D sees a serious weakness over Rhineland enforcement. E says better terms might not have been possible, which initially makes it surprising that House was willing to accept the treaty."
-      ],
-      [
-        "Level 3 · 3–4",
-        "Explains surprise from one source or sounds a comparison without resolving it.",
-        "D is worrying because it says German troops could return."
-      ],
-      [
-        "Level 2 · 2",
-        "Simple assertion about surprise or comparison of provenance.",
-        "A memorandum and a diary will be different."
-      ],
-      ["Level 1 · 1", "Simple content only.", "House wrote about boundaries."],
-      ["Level 0 · 0", "No creditable response.", "I can’t tell."]
-    ]
-  ],
-  [
-    "d",
-    8,
-    "Study Sources C and F. How far would Dyson and the Reichstag speaker have agreed about the treaty? Explain using the sources and your knowledge.",
-    "C and F would agree that the peace endangered the future. C makes the crying child stand for the generation that might fight again, while F claims the terms would drain Germany’s ability to recover. The warning in F is about what Germany would lose immediately. Dyson’s warning is about how the peacemakers’ choices might endanger Europe over time. In the context of a treaty imposing financial liability and a loss of industrial resources, the German speaker has an immediate reason to object. Dyson, writing for British readers before the signing, was asking the victors to recognise their responsibility for the future. They agree on danger while emphasising different victims and time scales.",
-    [
-      [
-        "Level 6 · 8",
-        "Compares both overall views and supports a qualified judgement.",
-        "Both warn of future harm. F argues the settlement weakens Germany itself, while the child in C signals a danger to an entire generation and Europe’s peace."
-      ],
-      [
-        "Level 5 · 7",
-        "Makes a supported comparison of their attitudes towards the treaty.",
-        "Both view the proposed settlement critically: F sees a drain on German resources and C portrays unhappy consequences through its child figure."
-      ],
-      [
-        "Level 4 · 5–6",
-        "Compares a supported feature or narrower interpretation.",
-        "C’s child represents future suffering. F talks about present suffering, so the emphasis differs."
-      ],
-      [
-        "Level 3 · 3–4",
-        "Interprets one or both sources without a direct comparison.",
-        "F suggests hardship in Germany. C’s child could have to fight in a future war."
-      ],
-      ["Level 2 · 2", "Compares origins only.", "C is British and F is German."],
-      ["Level 1 · 1", "Misreads or merely describes source details.", "C is about looking after children."],
-      ["Level 0 · 0", "No creditable response.", "They have different labels."]
-    ]
-  ],
-  [
-    "e",
-    9,
-    "Study all the sources. How far do these sources provide convincing evidence that the Treaty of Versailles was too harsh? Use the sources to explain your answer.",
-    "C and F support the claim. C uses the crying child to suggest that an apparently strong peace could store up suffering for the next generation. F warns that the terms would drain a country already damaged by war. Losing valuable resources while accepting reparations gives that concern substance. F is a parliamentary protest by a representative of the defeated country, so it is direct evidence of anger but cannot by itself show how much Germany could afford. E also concedes that the treaty had faults and that new borders brought problems, although its argument that a better outcome may not have been possible limits how far it supports the claim.\n\nA, B and D supply reasons to question the claim. A uses the scale of losses to justify punishment as justice. B accepts that punishment can be severe while still arguing it should be limited by the need to prevent another war. D worries that there is too little lasting enforcement in the Rhineland. His position as French president helps explain why he judged terms against future safety. That concern had a concrete basis after two invasions but is less direct evidence about German ability to pay.\n\nOverall the sources give moderately convincing evidence that the terms were too harsh. C and F make a strong case about likely consequences and immediate burdens. A and D help explain why restrictions were reasonable, and E shows why recognising faults does not settle whether a better compromise was then achievable.",
-    [
-      [
-        "Level 4 · 6–9",
-        "Uses source detail to explain evidence for and against.",
-        "F supports the claim because it says terms would drain an already weakened country. D challenges it because it argues the Rhineland provisions were too easy to evade after fifteen years."
-      ],
-      [
-        "Level 3 · 3–5",
-        "Uses evidence on one side to test the claim.",
-        "F supports it because it argues the terms further weaken Germany. C also supports it: the child suggests peace terms could bring another war."
-      ],
-      [
-        "Level 2 · 2",
-        "Refers to source detail without testing the claim.",
-        "C shows a child and D mentions the Rhineland."
-      ],
-      [
-        "Level 1 · 1",
-        "Writes about the topic without using sources.",
-        "Germany signed the treaty in June 1919."
-      ],
-      ["Level 0 · 0", "No creditable response.", "It depends."]
-    ]
-  ]
-];
-
 /* Per-question guidance for the Abyssinia question types above (same order as p2). */
 const p2Instructions = [
   'State the source’s main message — what the author wants you to believe — and prove it with a detail. Then go one step further: what is the message ABOUT the issue in the question?',
@@ -450,31 +244,11 @@ const p2Types = [
     'Using only some of the sources, or writing about the topic from own knowledge without using the sources.']
 ];
 
-/* Contextual knowledge to deploy on Versailles sources (prescribed topic Nov 2027 and India March 2027). */
-const versaillesContext = [
-  ['11 Nov 1918', 'Armistice. The Allied naval blockade of Germany stays in force until after the treaty is signed (lifted July 1919).'],
-  ['Dec 1918', 'British “khaki” election: Lloyd George’s coalition wins; candidates promise to make Germany pay (“squeeze the German lemon until the pips squeak” — Eric Geddes).'],
-  ['18 Jan 1919', 'Paris Peace Conference opens. Germany and Russia are not invited.'],
-  ['Jan 1919', 'Spartacist rising in Berlin crushed — fear of communism spreading west.'],
-  ['Mar 1919', 'Lloyd George’s Fontainebleau Memorandum warns that an unjust peace would drive Germany towards revenge or Bolshevism.'],
-  ['7 May 1919', 'Draft terms handed to the German delegation. Public outrage in Germany follows.'],
-  ['29 May 1919', 'German counter-proposals rejected; only minor changes (e.g. a plebiscite for Upper Silesia).'],
-  ['16 Jun 1919', 'Allied ultimatum: sign or the war resumes. 20 June: Chancellor Scheidemann resigns rather than sign.'],
-  ['21 Jun 1919', 'German fleet scuttled at Scapa Flow rather than handed over.'],
-  ['28 Jun 1919', 'Treaty signed in the Hall of Mirrors — where the German Empire was proclaimed in 1871, five years to the day after Sarajevo.'],
-  ['Nov 1919 / Mar 1920', 'US Senate rejects the treaty; the USA never joins the League and the guarantee to France lapses.'],
-  ['Dec 1919', 'Keynes publishes The Economic Consequences of the Peace, attacking reparations as unpayable and dangerous.'],
-  ['Jan 1920', 'Clemenceau defeated in the French presidential election — many French people thought the treaty too lenient. Foch: “This is not peace. It is an armistice for twenty years.”'],
-  ['Mar 1920', 'Kapp Putsch in Berlin.'],
-  ['Apr 1921', 'Reparations fixed at £6.6 billion (132 billion gold marks).'],
-  ['Jan–Nov 1923', 'Ruhr occupation, passive resistance, hyperinflation; Stresemann ends resistance (Sept) and introduces the Rentenmark (Nov).']
-];
-
-/* Questions to ask of any Versailles source before answering. */
+/* Questions to ask before analysing a source from either crisis. */
 const provenanceChecks = [
-  'WHO — nationality matters most: French sources usually judge the treaty against security; British sources against trade, fairness and stability; German sources against national honour and the Fourteen Points; American sources against Wilson’s ideals.',
-  'WHEN — before 7 May 1919 (terms unknown), 7 May–28 June (terms known, signature uncertain), after signing, or with hindsight (after 1923)? The date often explains the purpose.',
-  'PUBLIC or PRIVATE — a speech to a parliament or a newspaper cartoon is trying to persuade; a private diary or memorandum may be more candid (compare House’s private diary with Wilson’s public defence).',
-  'WHY — what did the author want this audience to think or do at this moment (accept the treaty, reject it, demand changes, blame someone)?',
-  'CARTOONS — name the newspaper and its politics (e.g. the Daily Herald was a left-wing Labour paper critical of a vindictive peace), identify every symbol and label, then state the opinion.'
+  'WHO produced it, and what position were they in? A government may defend an official policy, while an inquiry can report findings based on evidence from several parties.',
+  'WHEN was it produced? Link the date to an event. A protest after recognition or a speech after a vote can have a different purpose from an earlier warning.',
+  'FOR WHOM and WHY? Identify the audience and what the author wanted it to think or do.',
+  'WHAT can it establish? A report can record a recommendation. Check separately whether governments acted on it and what changed on the ground.',
+  'HOW can you test it? Compare a specific claim with another source or an event. For a cartoon, interpret labels, symbols and the publication?s viewpoint.'
 ];

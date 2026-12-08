@@ -123,6 +123,7 @@ button:disabled { opacity: .45; cursor: default; }
 .brand { font-weight: 650; text-transform: uppercase; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .brand-mark { margin-inline-end: var(--space-1); color: var(--date); }
 .head-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); }
+.head-tools:has(> select[hidden]) { grid-template-columns: auto; }
 .head-tools button, .head-tools select { font-size: .875rem; }
 .head-tools button { white-space: nowrap; }
 nav {
@@ -249,7 +250,6 @@ summary:hover { background: var(--raised); }
 .field > select, .exercise > textarea { display: block; width: 100%; margin-block-start: var(--space-1); }
 textarea { min-height: 8rem; resize: vertical; }
 .source .mono { display: block; color: var(--dim); }
-.cartoon { display: block; width: min(100%, 350px); height: auto; background: #fff; }
 .chart { display: block; width: 100%; max-height: 210px; }
 .clock { font: clamp(2.75rem, 10vw, 7rem)/1.15 var(--mono); font-variant-numeric: tabular-nums; }
 .time-progress { max-width: 600px; }
@@ -317,6 +317,7 @@ footer { border-top: 1px solid var(--line); padding-block: var(--space-4); margi
 
 @media (max-width: 600px) {
   .head-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .head-row:has(#topics-select[hidden]) { grid-template-columns: minmax(0, 1fr) auto; }
   .grid, .definition { grid-template-columns: minmax(0, 1fr); }
   .definition { gap: var(--space-1); }
   .titlebar { flex-direction: column; align-items: start; }
