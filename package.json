@@ -1,0 +1,9 @@
+{
+  "name": "igcse-history-interwar-revision",
+  "private": true,
+  "description": "Cambridge IGCSE History 0470/0977 revision app: the Treaty of Versailles and the League of Nations",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "build": "node tools/check.mjs && node tools/build.mjs"
+  }
+}

@@ -1,42 +1,69 @@
-# IGCSE History 0470 / 0977 — The Interwar Years (1919–1936)
+# IGCSE History 0470 / 0977 — The Interwar Years (1918–1936)
 
-An interactive, single-file revision platform for Cambridge IGCSE History, covering the
-two Core enquiries in the Interwar Years:
+An interactive revision app for the two Cambridge IGCSE History Core key questions on the interwar years,
+aligned to the **2024–26 and 2027–28 syllabuses**:
 
-1. **Were the peace treaties of 1919–23 fair?** — the Big Three, the Treaty of Versailles
-   (every clause), Wilson's Fourteen Points (all fourteen), Germany's objections, the Ruhr
-   and hyperinflation, the other treaties, and contemporary views.
-2. **To what extent was the League of Nations a success?** — organisation, membership,
-   collective security, the 1920s disputes, the agencies, the Depression, Manchuria,
-   the Disarmament Conference and Abyssinia.
+1. **Was the Treaty of Versailles fair?** — the Big Three's aims, why they did not get everything they wanted,
+   the impact on Germany to the end of 1923, and whether the treaty could be justified at the time.
+2. **To what extent was the League of Nations a success?** — organisation and membership, peacekeeping in the 1920s
+   (Vilna, Åland, Corfu, Bulgaria), humanitarian work, and the Depression, Manchuria and Abyssinia.
 
-Historical coverage **ends with Abyssinia (1935–36)** — nothing after 1936 is included.
+> **Exam note:** *Was the Treaty of Versailles fair?* is the Paper 2 prescribed source topic for **November 2027**
+> (and March 2027 in India). The Paper 2 page puts the Versailles practice paper and context bank first.
 
-## Run it
+## Use it
 
-Open **`index.html`** in any browser. No server, no build step, no dependencies
-(the two Google Fonts load from CDN with a system-font fallback).
+- **Offline single file:** open `IGCSE_History_Revision.html` — everything (styles, scripts, cartoon) is inlined.
+- **Development version:** open `index.html` — it loads the files in `src/` directly. No server or install needed.
 
 ## What's inside
 
-- **Overview / dashboard** with topic progress and full-text search across every event card.
-- **Event cards** — causes and consequences ranked with explicit causal mechanisms,
-  significance, change vs continuity, one-line key terms, before/after links and question angles.
-- **Interactive mindmap** — zoom, pan, expand/collapse nodes, causal-arrow overlay and theme filter.
-- **Timeline** with a 3-second-per-event Play mode.
-- **Link maps** — causal chains, thematic web, comparison pairs and a judgement bank.
-- **Paper 1** — parts (a)/(b)/(c) with Level 5 model answers, Level 3/2 contrasts,
-  annotated AO view and level-descriptor ladders.
-- **Paper 2** — the full **PRICY** and **WHIRL** forms, step-by-step drills, a source-comparison
-  simulator, the Abyssinia source pack (A–F) with fully written evidence questions and level
-  examples, and a full 40-mark Versailles practice paper.
-- **Treaty detail** — all fourteen Points and every clause of the Treaty of Versailles.
-- **Self-test** — shuffled questions, a self-assessment rubric and a saved trend chart.
-- **Timer** — exam-pace and extended-practice presets with an audio alert.
-- **Appendix** — PEAL, causal-language bank, judgement phrases, transitions and references.
+| Page | Purpose |
+|---|---|
+| Revision notes | Every official focus point: the central argument, must-know evidence, both sides, a model judgement, traps, linked cards and practice questions |
+| Event cards · Mindmap · Timeline · Link maps | 49 event cards with ranked causes/consequences, causal chains, comparison pairs and a judgement bank |
+| Exam technique | Papers, AO weightings, command words, level descriptors, eight analytical moves, sentence upgrades, paragraph anatomy, planning, must-know facts |
+| Paper 1 | 37 questions (a/b/c) covering every focus point, each with a 2-minute plan, a top-level model answer (annotated by AO), why it works, a weaker answer and the level ladder |
+| Paper 2 | Six question types with frames and traps, provenance checks, the Versailles context bank, a full Versailles practice paper, PRICY/WHIRL drills and the Abyssinia pack |
+| Self-test | Shuffled questions (filter by part), self-assessment against level criteria, trend chart |
+| Reference · Timer | Fourteen Points, every Versailles clause, phrase banks, textbook source index; exam-pace timer |
+
+## Project structure
+
+```
+index.html              entry point — loads data, then core, then pages, then the router
+src/css/styles.css
+src/data/               pure content — edit these to change what the app teaches
+  cards.js              event cards
+  cards-context.js      extra ranked causes/effects per card
+  links.js              causal edges, topic metadata (pairs, chains), judgement bank
+  syllabus.js           key questions, focus points + argued notes, AOs, command words, analytical moves
+  paper1.js             technique, level ladders and the Paper 1 question bank (schema documented at the top)
+  paper2.js             source packs, question types, Versailles context bank, practice paper
+  reference.js          Fourteen Points, treaty clauses, starters, must-know facts, checklist
+src/js/core.js          state, storage, HTML helpers, page/action registry
+src/js/pages/*.js       one file per page; each calls registerPage() and registerAction()
+src/js/main.js          router and event wiring
+assets/                 images (inlined by the build)
+tools/check.mjs         validates content cross-references and renders every page in a stub DOM
+tools/build.mjs         produces the single-file IGCSE_History_Revision.html
+```
+
+### Common changes
+
+- **Add a Paper 1 question:** append an object to `bank` in `src/data/paper1.js` (`part`, `card`, `focus`, `q`, `plan`, `answer`, `why`, `weak`).
+- **Add an event card:** append to `cards` in `src/data/cards.js`, then connect it with edges in `src/data/links.js`.
+- **Add a page:** create `src/js/pages/name.js` that calls `registerPage('id', { label, render, after? })`, and add a `<script>` tag to `index.html` (nav order = script order).
+
+Then run:
+
+```
+npm run check    # validate content and render every page
+npm run build    # check, then regenerate IGCSE_History_Revision.html
+```
 
 ## Notes
 
-- The two source packs marked “teaching reconstruction” are simplified reconstructions of the
-  events and policies indicated, for practice only.
-- Textbook page references use the printed page numbers of the source extract.
+- Textbook page references use the printed page numbers of the source extract; statistics follow the textbook.
+- The textbook misdates the Kapp Putsch to 1923; it was March 1920 (corrected throughout).
+- Coverage ends with Abyssinia (July 1936).
