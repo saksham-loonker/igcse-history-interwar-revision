@@ -1,6 +1,6 @@
 function home(){
  return `<section class="hero"><canvas id="hero-art" aria-hidden="true"></canvas><div class="eyebrow">Cambridge IGCSE · 0470 / 0977</div><h1>The interwar<br>years</h1><span class="date">1919–1936</span><p>Learn the events, connect the evidence and practise writing for Papers 1 and 2.</p></section>
- <div class="controls"><h2>Topic overview</h2><button data-do="print">Print</button></div>
+ <div class="section-heading"><h2>Topic overview</h2><button data-do="print">Print</button></div>
  <div class="section grid">${Object.entries(topics).map(([id,t])=>{
    const all=cards.filter(c=>c.topic===id), done=all.filter(c=>reviewed.has(c.id)).length;
    return `<article class="tile"><span class="date">${t.period}</span><h3>${t.title}</h3><p>${t.summary}</p><small>${t.question}</small>${list(t.outline.map(E))}<progress class="progress" max="${all.length}" value="${done}" aria-label="${E(t.title)} progress"></progress><span class="mono muted">${done} / ${all.length} reviewed</span><div class="controls"><button class="primary" data-topic="${id}" data-view="events">Open event cards</button><button data-topic="${id}" data-view="map">Mindmap</button></div></article>`;

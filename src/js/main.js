@@ -1,5 +1,11 @@
 /* Router and global event wiring. Pages and actions are registered in pages/*.js. */
 
+const header = document.querySelector('.site-head');
+
+function updateHeaderHeight() {
+  document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+}
+
 function render() {
   const page = pageById(view) || pageById('home');
   main.innerHTML = page.render();
@@ -19,7 +25,10 @@ function route(next, id, update = true) {
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
   main.focus({ preventScroll: true });
-  if (id) pageById(next).open?.(id);
+  if (id && pageById(next).open) {
+    updateHeaderHeight();
+    pageById(next).open(id);
+  }
 }
 
 function hashRoute() {
@@ -42,6 +51,10 @@ registerAction('copy', b => {
 });
 
 /* ---------- wiring ---------- */
+if (typeof ResizeObserver === 'function') {
+  new ResizeObserver(updateHeaderHeight).observe(header);
+}
+
 window.addEventListener('hashchange', hashRoute);
 themeBtn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 topicSelect.addEventListener('change', () => { topic = topicSelect.value; App.actions['topic-changed']?.(); route(view); });

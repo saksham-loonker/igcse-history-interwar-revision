@@ -36,7 +36,7 @@ function paper1() {
   if (!options.length) return paper1Shell('<p class="note">No practice question for this focus point at this part yet — choose another part or focus point.</p>', focusOptions);
   const model = bank[questionIndex]?.part === part && options.some(([, i]) => i === questionIndex) ? bank[questionIndex] : options[0][0];
   const card = cardIndex[model.card];
-  const body = `<div class="controls"><label for="model-question">Question</label><select id="model-question" class="wide">${options.map(([m, i]) => `<option value="${i}" ${m === model ? 'selected' : ''}>${E(m.q)}</option>`).join('')}</select></div>
+  const body = `<div class="field"><label for="model-question">Question</label><select id="model-question">${options.map(([m, i]) => `<option value="${i}" ${m === model ? 'selected' : ''}>${E(m.q)}</option>`).join('')}</select></div>
   <div class="controls"><button data-do="annotations" aria-pressed="${annotations}">Annotated view (AO labels)</button><button data-do="contrast" aria-pressed="${contrast}">Show weaker answer</button></div>
   <div class="comparison">${panel(topMark[part], `<p><strong>${E(model.q)} [${maxMark[part]}]</strong></p>
     ${fold('2-minute plan', textList(model.plan))}
@@ -51,9 +51,9 @@ function paper1() {
 function paper1Shell(body, focusOptions) {
   return title('Paper 1 · Structured questions', '2 hours · 60 marks · 40% of the IGCSE · AO1 33% / AO2 67%') +
     `<p>Answer <strong>two</strong> questions from Section A (Core) and <strong>one</strong> from Section B (Depth Study). Each question is (a) 4 + (b) 6 + (c) 10 = 20 marks, so allow about 40 minutes per question. Two-thirds of the marks are for AO2 — explanation and judgement — which is why (b) and (c) decide your grade.</p>
-  <div class="section tabs" aria-label="Question parts">${['a', 'b', 'c'].map(key => `<button data-do="part" data-part="${key}" aria-pressed="${key === part}">Part (${key}) · ${maxMark[key]} marks</button>`).join('')}</div>
+  <div class="tabs" aria-label="Question parts">${['a', 'b', 'c'].map(key => `<button data-do="part" data-part="${key}" aria-pressed="${key === part}">Part (${key}) · ${maxMark[key]} marks</button>`).join('')}</div>
   ${adviceBlock(part)}
-  <div class="controls"><label for="p1-focus">Filter by syllabus focus point</label><select id="p1-focus" class="wide"><option value="">All focus points</option>${focusOptions.map(([id, q]) => `<option value="${id}" ${id === p1Focus ? 'selected' : ''}>${E(q)}</option>`).join('')}</select></div>
+  <div class="field"><label for="p1-focus">Filter by syllabus focus point</label><select id="p1-focus"><option value="">All focus points</option>${focusOptions.map(([id, q]) => `<option value="${id}" ${id === p1Focus ? 'selected' : ''}>${E(q)}</option>`).join('')}</select></div>
   ${body}`;
 }
 

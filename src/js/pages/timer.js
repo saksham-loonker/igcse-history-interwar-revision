@@ -3,9 +3,9 @@ const timer={total:15*60,remaining:15*60,end:0,selection:'900',done:false};
 let audio;
 function timerPage(){
  return title('Practice timer','Extended practice and exam-pace presets')+
- `<div class="panel"><label for="preset">Preset</label> <select id="preset">
+ `<div class="panel"><div class="controls"><label for="preset">Preset</label> <select id="preset">
  <optgroup label="Extended practice"><option value="900">Part (a) · 15 min</option><option value="1500">Part (b) · 25 min</option><option value="3000">Part (c) · 50 min</option></optgroup>
- <optgroup label="Exam pace"><option value="360">Part (a) · 6 min</option><option value="660">Part (b) · 11 min</option><option value="1200">Part (c) · 20 min</option><option value="2400">One Paper 1 question · 40 min</option><option value="6300">Paper 2 · 105 min</option></optgroup></select>
+ <optgroup label="Exam pace"><option value="360">Part (a) · 6 min</option><option value="660">Part (b) · 11 min</option><option value="1200">Part (c) · 20 min</option><option value="2400">One Paper 1 question · 40 min</option><option value="6300">Paper 2 · 105 min</option></optgroup></select></div>
  <div id="clock" class="clock" role="timer"></div><progress id="timer-progress" class="progress time-progress" aria-label="Elapsed practice time"></progress>
  <div class="controls"><button class="primary" data-do="start-timer">Start</button><button data-do="pause-timer">Pause</button><button data-do="reset-timer">Reset</button></div><p id="timer-status" class="status" aria-live="polite"></p></div>
  <p class="note">Use extended practice when you are learning to plan and check longer answers. For a timed Paper 1, use about 40 minutes per complete question.</p>`;

@@ -19,7 +19,8 @@ const makeStub = () => {
       if (k === Symbol.iterator) return function* () {};
       if (k === 'then') return undefined;
       if (k in props) return props[k];
-      if (k === 'dataset' || k === 'style') return (props[k] = {});
+      if (k === 'dataset') return (props[k] = {});
+      if (k === 'style') return (props[k] = { setProperty() {} });
       return stub;
     },
     set(_, k, v) { props[k] = v; return true; },

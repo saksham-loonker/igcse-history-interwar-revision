@@ -29,7 +29,7 @@ function eventCard(c){
  </div></details></article>`;
 }
 function events(){
- return title(topics[topic].title,topics[topic].summary)+`<div class="controls"><span id="review-count" class="status" aria-live="polite"></span><button data-do="expand">Open all cards</button><button data-do="collapse">Close all cards</button></div><div class="section">${rows().map(eventCard).join('')}</div>`;
+ return title(topics[topic].title,topics[topic].summary)+`<div class="controls"><span id="review-count" class="status" aria-live="polite"></span><button data-do="expand">Open all cards</button><button data-do="collapse">Close all cards</button></div><div class="event-list">${rows().map(eventCard).join('')}</div>`;
 }
 function updateCount(){
  const p=$('#review-count');

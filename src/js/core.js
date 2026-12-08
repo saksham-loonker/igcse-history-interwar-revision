@@ -57,7 +57,7 @@ function ladder(data) {
 }
 /** A write-then-reveal exercise box. */
 function exercise(id, prompt, model) {
-  return `<label for="answer-${id}">${E(prompt)}</label><textarea class="wide" id="answer-${id}" placeholder="Write your response here"></textarea><button data-do="reveal" data-id="${id}" aria-expanded="false">Reveal model answer</button><div class="note model-text" id="response-${id}" hidden>${E(model)}</div>`;
+  return `<div class="exercise"><label for="answer-${id}">${E(prompt)}</label><textarea id="answer-${id}" placeholder="Write your response here"></textarea><button data-do="reveal" data-id="${id}" aria-expanded="false">Reveal model answer</button><div class="note model-text" id="response-${id}" hidden>${E(model)}</div></div>`;
 }
 
 /* ---------- shell: nav + theme ---------- */
@@ -65,6 +65,18 @@ function showNav() {
   nav.innerHTML = App.pages.filter(p => p.nav !== false).map(p => `<button data-view="${p.id}" ${p.id === view ? 'aria-current="page"' : ''}>${E(p.label)}</button>`).join('');
   topicSelect.innerHTML = Object.entries(topics).map(([id, t]) => `<option value="${id}">${E(t.title)}</option>`).join('');
   topicSelect.value = topic;
+
+  const current = nav.querySelector('[aria-current=page]');
+  if (!current || nav.scrollWidth <= nav.clientWidth) return;
+
+  const rail = nav.getBoundingClientRect();
+  const button = current.getBoundingClientRect();
+  const inset = parseFloat(getComputedStyle(nav).paddingInlineStart);
+  if (button.right > rail.right - inset) {
+    nav.scrollLeft += button.right - rail.right + inset;
+  } else if (button.left < rail.left + inset) {
+    nav.scrollLeft += button.left - rail.left - inset;
+  }
 }
 const themeBtn = document.querySelector('#theme');
 function setTheme(t) {
