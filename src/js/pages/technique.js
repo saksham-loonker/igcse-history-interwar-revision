@@ -15,7 +15,8 @@ function techniquePage() {
     'Part (c): Level 5 (10) = both sides explained AND evaluated; Level 4 (7–9) = both sides explained; Level 3 (4–6) = one side explained.',
     'The jump from Level 4 to Level 5 is the conclusion: it must explain WHY one side outweighs the other — a summary is not evaluation.'
   ];
-  return title('Exam technique', 'What the examiners reward, and how to write it') +
+  return title('Exam technique', 'What the examiners reward, and how to write it.', 'AO1 · AO2 · AO3') +
+    block('2027–28 exam intelligence', `<p class="lead">${E(examIntel.headline)}</p><dl class="spec">${examIntel.facts.map(([k, d]) => `<div><dt>${E(k)}</dt><dd>${E(d)}</dd></div>`).join('')}</dl>`) +
     block('How the IGCSE is assessed', `<div class="tiles">${syllabusMeta.papers.map(([n, m, d]) => `<article class="panel"><h4>${E(n)}</h4><p class="mono">${E(m)}</p><p>${E(d)}</p></article>`).join('')}</div>`) +
     block('Assessment objectives — what marks are actually for', `<div class="panel">${defs(syllabusMeta.aos)}<p class="note">AO2 (explanation and judgement) is the largest objective, and two-thirds of Paper 1. Knowing facts is necessary; <strong>using</strong> them to explain and judge is what earns the top grades.</p></div>`) +
     block('Command words', `<div class="panel">${defs(syllabusMeta.commandWords)}</div>`) +

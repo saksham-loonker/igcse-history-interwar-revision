@@ -11,6 +11,7 @@ function render() {
   main.innerHTML = page.render();
   showNav();
   page.after?.();
+  FX.afterRender(page.id);
 }
 
 function route(next, id, update = true) {
@@ -80,4 +81,5 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => printDetails.forEach(([d, open]) => d.open = open));
 
 setTheme(readStore('theme', 'dark'));
+FX.init();
 hashRoute();

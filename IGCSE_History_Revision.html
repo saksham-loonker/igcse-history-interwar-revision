@@ -2,47 +2,68 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IGCSE History | The Interwar Years</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Interwar archive · IGCSE History 0470</title>
+<meta name="description" content="Cambridge IGCSE History 0470 / 0977 revision for 2027–2028: Was the Treaty of Versailles fair? To what extent was the League of Nations a success?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050506'/%3E%3Cpath d='M16 5 27 25H5Z' fill='none' stroke='%23e9e9ea' stroke-width='2'/%3E%3Cpath d='M16 13 21 22H11Z' fill='%23e9e9ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500&family=JetBrains+Mono:wght@100;200;300;400&display=swap">
 <style>
-/* Interwar revision app */
+/* Interwar revision app — "archive terminal" design system.
+   Near-black field, hairline rules, thin Inter display type, JetBrains Mono labels,
+   film grain, vignette, and a rotating wireframe globe. Light theme kept for print-like reading. */
+
 :root {
   color-scheme: dark;
   --bg: #050506;
+  --bg-2: #0a0a0c;
   --surface: #0b0b0d;
   --raised: #131318;
+  --ghost: #1c1c20;
   --ink: #e9e9ea;
-  --dim: #a5a5ad;
-  --line: #28282f;
+  --dim: #8f8f94;
+  --faint: #55555b;
+  --line: rgba(255, 255, 255, .08);
+  --line-strong: rgba(255, 255, 255, .16);
   --strong: #555560;
+  --glow: rgba(233, 233, 234, .55);
   --political: #8db9ff;
   --military: #ff8c86;
   --economic: #88d4a4;
   --social: #c7a7ff;
   --ideological: #f3abdd;
   --date: #e9cd84;
-  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --ease: cubic-bezier(.16, 1, .3, 1);
   --space-1: .375rem;
   --space-2: .625rem;
   --space-3: 1rem;
   --space-4: 1.5rem;
-  --space-5: clamp(2rem, 4vw, 3rem);
-  --panel-padding: clamp(1rem, 2.5vw, 1.75rem);
-  --header-height: 8rem;
+  --space-5: clamp(2.5rem, 6vw, 5rem);
+  --panel-padding: clamp(1.1rem, 2.4vw, 2rem);
+  --header-height: 7rem;
   scroll-padding-block-start: calc(var(--header-height) + var(--space-3));
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  scrollbar-color: var(--ghost) var(--bg);
 }
 
 :root[data-theme=light] {
   color-scheme: light;
-  --bg: #f7f7f5;
-  --surface: #fff;
-  --raised: #ececee;
-  --ink: #17171b;
-  --dim: #525259;
-  --line: #d8d8dd;
+  --bg: #f4f4f1;
+  --bg-2: #ecece8;
+  --surface: #fafaf8;
+  --raised: #e9e9e5;
+  --ghost: #dcdcd7;
+  --ink: #111114;
+  --dim: #55555c;
+  --faint: #8b8b92;
+  --line: rgba(0, 0, 0, .09);
+  --line-strong: rgba(0, 0, 0, .2);
   --strong: #8b8b93;
+  --glow: rgba(0, 0, 0, .25);
   --political: #215aa2;
   --military: #a52f30;
   --economic: #216a48;
@@ -51,7 +72,8 @@
   --date: #805815;
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); overflow-x: clip; }
 body {
   display: flex;
   flex-direction: column;
@@ -59,91 +81,196 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 1rem/1.65 system-ui, sans-serif;
+  font: 300 1rem/1.7 var(--sans);
+  overflow-x: clip;
   overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+::selection { background: var(--ink); color: var(--bg); }
 
 h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
-h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; }
-h1 { font-size: clamp(2.65rem, 9vw, 8rem); font-weight: 320; letter-spacing: -.06em; line-height: 1.05; }
-h2 { font-size: clamp(1.85rem, 4.4vw, 3.55rem); font-weight: 420; letter-spacing: -.04em; }
-h3 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); font-weight: 550; letter-spacing: -.025em; }
-h4 { font-size: 1rem; font-weight: 650; }
-p { max-inline-size: 78ch; }
+h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 12.5vw, 10.5rem); font-weight: 100; letter-spacing: -.02em; line-height: .9; text-transform: uppercase; }
+h2 { font-size: clamp(2rem, 5vw, 4.4rem); font-weight: 100; letter-spacing: .005em; line-height: 1; text-transform: uppercase; }
+h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 300; letter-spacing: -.01em; }
+h4 { font-size: .98rem; font-weight: 500; }
+strong, b { font-weight: 500; }
+p { max-inline-size: 76ch; }
 p + p { margin-block-start: var(--space-2); }
-ul, ol { padding-inline-start: 1.35rem; }
+ul, ol { padding-inline-start: 1.25rem; }
 li + li { margin-block-start: var(--space-1); }
+li::marker { color: var(--faint); font-family: var(--mono); font-size: .85em; }
 ol + ol { margin-block-start: var(--space-1); }
-a { color: var(--political); text-underline-offset: .15em; }
+a { color: var(--ink); text-decoration-color: var(--faint); text-underline-offset: .2em; transition: text-decoration-color .3s; }
+a:hover { text-decoration-color: var(--ink); }
 small, .muted { color: var(--dim); }
+q { font-style: italic; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 2px solid var(--political); outline-offset: 3px; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 
+/* ---------- controls ---------- */
 button, input, select, textarea { font: inherit; color: inherit; }
 button, select { cursor: pointer; }
 button, input:not([type=checkbox]), select, textarea {
   max-inline-size: 100%;
   min-inline-size: 0;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--surface);
-  padding: .5rem .85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  padding: .55rem 1rem;
 }
 button, select, input[type=search] { min-block-size: 2.75rem; }
-button { line-height: 1.35; }
-button:not(:disabled):hover { border-color: var(--strong); background: var(--raised); }
+button {
+  font: 400 .7rem/1.35 var(--mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transition: color .3s, background .3s var(--ease), border-color .3s;
+}
+select, input, textarea { font-size: .95rem; background: var(--surface); }
+select option { background: var(--bg); }
+button:not(:disabled):hover { border-color: var(--ink); background: var(--ghost); }
 button[aria-current=page], button[aria-pressed=true], button.primary {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
 }
 button:is([aria-current=page], [aria-pressed=true], .primary):not(:disabled):hover {
-  background: var(--ink);
-  color: var(--bg);
+  background: transparent;
+  color: var(--ink);
   border-color: var(--ink);
-  opacity: .88;
 }
-button:disabled { opacity: .45; cursor: default; }
+button.primary::after { content: ' →'; }
+button:disabled { opacity: .35; cursor: default; }
+input::placeholder, textarea::placeholder { color: var(--faint); }
+input:focus, textarea:focus, select:focus { border-color: var(--ink); outline: none; }
 
-.frame {
-  width: min(1370px, 100%);
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 4rem);
+/* ---------- atmosphere ---------- */
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .9; }
+.grain {
+  position: fixed;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  z-index: 120;
+  pointer-events: none;
+  opacity: .055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain .7s steps(6) infinite;
 }
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  16% { transform: translate(-2%, 1.4%); }
+  33% { transform: translate(1.8%, -1%); }
+  50% { transform: translate(-1.2%, -1.8%); }
+  66% { transform: translate(2%, 1.2%); }
+  83% { transform: translate(-1%, 2%); }
+}
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, .42) 100%);
+}
+:root[data-theme=light] .vignette { background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 60%, rgba(0, 0, 0, .06) 100%); }
+:root[data-theme=light] .grain { opacity: .035; mix-blend-mode: multiply; }
+
+.cursor { position: fixed; inset: 0 auto auto 0; z-index: 200; pointer-events: none; display: none; }
+.has-cursor .cursor { display: block; }
+.cursor-dot, .cursor-ring { position: absolute; top: 0; left: 0; border-radius: 50%; will-change: transform; }
+.cursor-dot { width: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--ink); }
+.cursor-ring {
+  width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border: 1px solid var(--line-strong);
+  transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease), border-color .3s, background .3s;
+}
+.cursor.is-hover .cursor-ring { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-color: var(--ink); background: rgba(255, 255, 255, .03); }
+.cursor.is-down .cursor-ring { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+
+/* ---------- shell ---------- */
+.frame { width: min(1400px, 100%); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 4rem); }
 .site-head {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: var(--bg);
-  background: color-mix(in srgb, var(--bg) 93%, transparent);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+  z-index: 140;
+  border-bottom: 1px solid transparent;
+  transition: background .5s, border-color .5s;
+}
+.site-head.is-scrolled, .site-head:focus-within {
+  background: color-mix(in srgb, var(--bg) 74%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
 }
 .head-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-3);
-  padding-block: var(--space-2);
+  padding-block: 1.1rem .5rem;
 }
-.brand, .mono, nav button, .meta, .badge, .date { font-family: var(--mono); font-size: .75rem; letter-spacing: .055em; }
-.brand { font-weight: 650; text-transform: uppercase; text-decoration: none; color: var(--ink); white-space: nowrap; }
-.brand-mark { margin-inline-end: var(--space-1); color: var(--date); }
-.head-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); }
-.head-tools:has(> select[hidden]) { grid-template-columns: auto; }
-.head-tools button, .head-tools select { font-size: .875rem; }
-.head-tools button { white-space: nowrap; }
+.brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  font: 300 .9rem/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.brand-mark { width: 1.05em; height: 1.05em; transition: transform .6s var(--ease), filter .3s; }
+.brand:hover .brand-mark { transform: rotate(120deg) scale(1.1); filter: drop-shadow(0 0 8px var(--glow)); }
+.brand sup { font-size: .55em; color: var(--faint); }
+.head-meta { display: flex; align-items: center; gap: 14px; font: 300 .62rem/1 var(--mono); letter-spacing: .3em; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.head-meta b { color: var(--ink); font-weight: 400; }
+.head-sep { width: 1px; height: 12px; background: var(--line-strong); }
+.head-tools { justify-self: end; display: flex; align-items: center; gap: var(--space-2); }
+.head-tools select { font: 300 .72rem var(--mono); letter-spacing: .08em; min-block-size: 2.25rem; padding: .3rem .6rem; max-inline-size: 15rem; background: transparent; }
+.head-tools button { min-block-size: 2.25rem; padding: .3rem .8rem; font-size: .62rem; }
 nav {
   display: flex;
-  gap: var(--space-2);
+  gap: clamp(1rem, 2.2vw, 2rem);
   overflow-x: auto;
-  padding: var(--space-1) .35rem var(--space-2);
+  padding: .35rem .2rem .9rem;
   scroll-padding-inline: .35rem;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 2rem), transparent);
 }
-nav button { flex: none; white-space: nowrap; text-transform: uppercase; padding-inline: .75rem; }
+nav::-webkit-scrollbar { display: none; }
+nav button {
+  flex: none;
+  position: relative;
+  min-block-size: 2rem;
+  padding: .2rem 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font-size: .62rem;
+  letter-spacing: .28em;
+  white-space: nowrap;
+}
+nav button .nav-index { color: var(--faint); margin-inline-end: .5em; }
+nav button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+nav button:not(:disabled):hover { background: none; border: 0; color: var(--ink); }
+nav button:hover::after, nav button[aria-current=page]::after { transform: scaleX(1); }
+nav button[aria-current=page], nav button[aria-current=page]:not(:disabled):hover { background: none; color: var(--ink); border: 0; }
+nav button[aria-current=page] .nav-index { color: var(--ink); }
 
-#main { flex: 1 0 auto; }
+.hud { position: fixed; bottom: 22px; z-index: 130; display: flex; align-items: baseline; gap: 12px; font: 300 .6rem/1 var(--mono); letter-spacing: .3em; color: var(--faint); pointer-events: none; font-variant-numeric: tabular-nums; }
+.hud-bl { left: 28px; }
+.hud-bl b { color: var(--ink); font-size: .82rem; font-weight: 300; }
+.hud-br { right: 28px; align-items: center; }
+.hud-tick { display: block; width: 26px; height: 1px; background: var(--line-strong); animation: tick 2.4s ease-in-out infinite; transform-origin: left; }
+@keyframes tick { 0%, 100% { transform: scaleX(.3); opacity: .4; } 50% { transform: scaleX(1); opacity: 1; } }
+.progress-line { position: fixed; top: 0; left: 0; height: 1px; width: 100%; z-index: 150; background: var(--ink); transform: scaleX(var(--scroll, 0)); transform-origin: left; pointer-events: none; }
+
+#main:focus { outline: none; }
+#main { position: relative; z-index: 10; flex: 1 0 auto; padding-block-end: var(--space-5); }
 #main > * + * { margin-block-start: var(--space-5); }
 #main > :is(.titlebar, .section-heading, .controls, .tabs, .field) + *,
 #main > p + :is(.controls, .tabs) { margin-block-start: var(--space-4); }
@@ -151,79 +278,149 @@ nav button { flex: none; white-space: nowrap; text-transform: uppercase; padding
 :is(.panel, .tile, .section, .event-body, .exercise) > * + * { margin-block-start: var(--space-3); }
 :is(.panel, .tile, .section, .event-body) > :where(h3, h4) + :where(p, ul, ol, dl) { margin-block-start: var(--space-2); }
 
+/* ---------- hero ---------- */
 .hero {
   position: relative;
   isolation: isolate;
   display: grid;
-  align-content: center;
-  gap: var(--space-3);
-  min-height: 378px;
-  overflow: hidden;
-  padding-block: clamp(2rem, 4vw, 3.5rem);
+  align-content: end;
+  gap: var(--space-4);
+  min-height: min(88svh, 56rem);
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 3.5rem);
   border-bottom: 1px solid var(--line);
 }
-.hero canvas { position: absolute; inset: 0 0 0 auto; width: 62%; height: 100%; z-index: -2; opacity: .78; mask-image: linear-gradient(90deg, transparent, #000 35%); }
-.hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1; background: linear-gradient(90deg, var(--bg) 0%, transparent 86%); opacity: .42; }
-.hero p { color: var(--dim); }
-.eyebrow { font: .75rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .18em; color: var(--dim); }
-.hero .date { font-size: .9rem; }
+.hero canvas { position: absolute; inset: 0 -4rem 0 auto; width: min(68%, 58rem); height: 100%; z-index: -1; }
+.hero h1 { text-shadow: 0 4px 60px rgba(0, 0, 0, .9); }
+:root[data-theme=light] .hero h1 { text-shadow: none; }
+.hero-year { margin-block-start: calc(-1 * var(--space-3)); font: 100 clamp(2.2rem, 8vw, 7rem)/.95 var(--sans); letter-spacing: -.02em; color: var(--faint); font-variant-numeric: tabular-nums; }
+.hero-sub { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4); align-items: end; }
+.hero p { color: var(--dim); font-size: clamp(1rem, 1.4vw, 1.2rem); max-inline-size: 46ch; }
+.hero .controls { gap: var(--space-3); }
+.hero-stats { display: grid; grid-template-columns: repeat(4, auto); gap: clamp(1rem, 3vw, 3rem); text-align: end; }
+.hero-stats div { display: grid; gap: .3rem; }
+.hero-stats b { font: 100 clamp(1.8rem, 3.6vw, 3.2rem)/1 var(--sans); font-variant-numeric: tabular-nums; }
+.hero-stats span { font: 300 .58rem/1.3 var(--mono); letter-spacing: .25em; text-transform: uppercase; color: var(--faint); }
+.eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; font: 300 .64rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .3em; color: var(--dim); }
+.eyebrow::before { content: ''; width: 2.4rem; height: 1px; background: var(--line-strong); }
+.scroll-cue { position: absolute; right: 0; bottom: clamp(2rem, 5vw, 3.5rem); writing-mode: vertical-rl; font: 300 .58rem var(--mono); letter-spacing: .35em; color: var(--faint); }
 
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: clamp(1rem, 3vh, 2rem); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: inline-flex; white-space: nowrap; animation: marquee 60s linear infinite; }
+.marquee-track span { font: 100 clamp(2rem, 5vw, 4.6rem)/1 var(--sans); text-transform: uppercase; letter-spacing: .02em; color: var(--ghost); padding-inline-end: .5em; }
+.marquee-track span i { font-style: normal; color: var(--faint); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- section heads ---------- */
 .titlebar, .section-heading {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--space-3);
+  align-items: baseline;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line);
+  padding-block-start: 1.6rem;
 }
-.titlebar { padding-block: var(--space-5) var(--space-4); border-bottom: 1px solid var(--line); }
-.titlebar p { margin-block-start: var(--space-2); }
-.section-heading { align-items: center; }
-.titlebar button, .section-heading button { flex: none; }
+.titlebar { margin-block-start: clamp(2rem, 6vw, 4.5rem); padding-block-end: var(--space-3); }
+.titlebar > div { flex: 1; min-inline-size: 0; }
+.titlebar p { margin-block-start: var(--space-3); font-size: 1.02rem; }
+.sec-index { flex: none; font: 100 .85rem/1 var(--mono); letter-spacing: .2em; color: var(--faint); }
+.sec-tag { margin-inline-start: auto; font: 300 .58rem/1.4 var(--mono); letter-spacing: .3em; color: var(--faint); text-transform: uppercase; white-space: nowrap; }
+.titlebar button, .section-heading button { flex: none; align-self: center; }
+.section-heading h2 { font-size: clamp(1.6rem, 3.6vw, 3rem); }
+
+#main { counter-reset: sec; }
+#main > .section { counter-increment: sec; }
+#main > .section > h3:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block-start: 1rem;
+  border-top: 1px solid var(--line);
+  font: 300 .7rem/1.5 var(--mono);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+#main > .section > h3:first-child::before { content: counter(sec, decimal-leading-zero) ' /'; color: var(--faint); flex: none; }
+
 .controls, .tabs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.grid, .tiles, .split, .comparison, .event-list { display: grid; gap: var(--space-4); }
+.grid, .tiles, .split, .comparison, .event-list { display: grid; gap: 1px; }
 .grid, .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
-.comparison { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-.event-list { gap: var(--space-2); }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.comparison { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-4); }
+.event-list { gap: 0; border-top: 1px solid var(--line); }
+:is(.grid, .tiles, .split) { background: var(--line); border: 1px solid var(--line); }
 :is(.grid, .tiles, .split, .comparison, .event-list) > * { min-inline-size: 0; margin-block: 0; }
-.panel, .tile { min-inline-size: 0; padding: var(--panel-padding); border: 1px solid var(--line); background: var(--surface); }
-.progress { display: block; width: 100%; height: 6px; appearance: none; border: 0; background: var(--raised); }
-.progress::-webkit-progress-bar { background: var(--raised); }
-.progress::-webkit-progress-value { background: var(--ink); }
+:is(.grid, .tiles, .split) > :is(.panel, .tile) { border: 0; }
+.panel, .tile {
+  position: relative;
+  min-inline-size: 0;
+  padding: var(--panel-padding);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  transition: background .4s;
+}
+:is(.grid, .tiles, .split) > :is(.panel, .tile) { background: var(--bg); }
+:is(.tiles, .grid) > :is(.panel, .tile):hover { background: var(--bg-2); }
+.panel > h3:first-child, .panel > h4:first-child { font-weight: 300; }
+.panel[id^=focus-] > h3:first-child { font-size: clamp(1.5rem, 2.8vw, 2.3rem); font-weight: 200; letter-spacing: -.015em; }
+.panel > h4:first-child { font: 400 .66rem/1.5 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--dim); }
+.tile h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 100; text-transform: uppercase; }
+.tile::before, .corner::before {
+  content: '';
+  position: absolute;
+  top: -1px; right: -1px;
+  width: 10px; height: 10px;
+  border-top: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  opacity: 0;
+  transition: opacity .4s;
+}
+.tile:hover::before, .corner:hover::before { opacity: 1; }
+.progress { display: block; width: 100%; height: 2px; appearance: none; border: 0; background: var(--ghost); }
+.progress::-webkit-progress-bar { background: var(--ghost); }
+.progress::-webkit-progress-value { background: var(--ink); transition: width .6s var(--ease); }
 .progress::-moz-progress-bar { background: var(--ink); }
 .tile > .date, .tile > small, .tile > .mono { display: block; }
+.tile > small { font-size: .9rem; }
 .tile > :where(.date + h3, .progress + .mono) { margin-block-start: var(--space-1); }
-.date { color: var(--date); }
-.badge { padding: .15rem .4rem; border: 1px solid var(--line); text-transform: capitalize; white-space: nowrap; color: var(--tone, var(--dim)); }
+.brand, .mono, .meta, .badge, .date { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; font-weight: 300; }
+.date { color: var(--date); letter-spacing: .14em; }
+.badge { padding: .12rem .45rem; border: 1px solid var(--line-strong); text-transform: uppercase; letter-spacing: .16em; font-size: .58rem; white-space: nowrap; color: var(--tone, var(--dim)); }
 .badge-row { display: flex; flex-wrap: wrap; gap: var(--space-1); }
-.search input { width: min(100%, 35rem); }
-.results { display: grid; gap: var(--space-2); }
+.search { position: relative; }
+.search input { width: min(100%, 44rem); min-block-size: 3.4rem; padding-inline-start: 2.6rem; font-size: 1.05rem; background: transparent; border-width: 0 0 1px; }
+.search::before { content: '⌕'; position: absolute; left: .6rem; top: 50%; translate: 0 -54%; font-size: 1.3rem; color: var(--faint); }
+.results { display: grid; gap: 0; }
 .results:empty { margin-block-start: 0; }
-.result { text-align: start; }
+.result { display: flex; justify-content: space-between; gap: 1rem; text-align: start; border-width: 0 0 1px; text-transform: none; letter-spacing: .02em; font: 300 .95rem/1.4 var(--sans); padding-inline: .2rem; }
+.result:not(:disabled):hover { background: var(--bg-2); border-color: var(--line-strong); padding-inline-start: .8rem; }
 .result .date { margin-inline-start: var(--space-1); }
 
-details { border: 1px solid var(--line); background: var(--surface); }
+/* ---------- disclosure ---------- */
+details { border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent); transition: border-color .3s; }
+details + details { border-top-color: transparent; }
+details[open] { border-color: var(--line-strong); }
+.event-list > details { border-inline: 0; border-top: 0; background: transparent; }
 summary {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-2);
+  gap: var(--space-3);
   list-style: none;
   cursor: pointer;
-  padding: .8rem var(--space-3);
-  transition: background .15s;
+  padding: 1rem var(--space-3);
+  transition: background .3s, padding .4s var(--ease);
 }
 summary::-webkit-details-marker { display: none; }
 summary::before {
-  content: '';
+  content: '+';
   flex: none;
-  width: .45rem;
-  height: .45rem;
-  margin: .55em .18em 0 .05em;
-  border-right: 2px solid var(--dim);
-  border-bottom: 2px solid var(--dim);
-  transform: rotate(-45deg);
+  width: 1rem;
+  font: 200 1.1rem/1.3 var(--mono);
+  color: var(--faint);
+  transition: transform .4s var(--ease), color .3s;
 }
-details[open] > summary::before { transform: rotate(45deg); }
-summary:hover { background: var(--raised); }
+details[open] > summary::before { transform: rotate(45deg); color: var(--ink); }
+summary:hover { background: var(--bg-2); }
+summary:hover::before { color: var(--ink); }
 .event-head {
   display: grid;
   flex: 1;
@@ -232,190 +429,224 @@ summary:hover { background: var(--raised); }
   align-items: center;
   gap: var(--space-2) var(--space-3);
 }
-.event-head b { font-size: 1.05rem; font-weight: 600; }
+.event-head b { font-size: 1.08rem; font-weight: 400; }
 .event-body { border-top: 1px solid var(--line); padding: var(--panel-padding); }
-.definition {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: var(--space-3);
-  padding-block: var(--space-2);
-}
+.definition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-3); padding-block: var(--space-3); }
 .definition + .definition { border-top: 1px solid var(--line); }
 .definition:first-child { padding-block-start: 0; }
 .definition:last-child { padding-block-end: 0; }
-.linkbtn { min-block-size: 2.1rem; padding: .25rem .6rem; font-size: .875rem; }
-.note { border-inline-start: 2px solid var(--date); padding: var(--space-2) var(--space-3); background: var(--raised); }
-.lead { font-size: 1.06rem; border-inline-start: 3px solid var(--date); padding-inline-start: var(--space-3); }
+.definition dt strong { font-weight: 400; }
+.linkbtn { min-block-size: 2rem; padding: .3rem .7rem; font-size: .6rem; letter-spacing: .14em; text-transform: none; font-family: var(--mono); }
+.note { border-inline-start: 1px solid var(--date); padding: var(--space-3) var(--space-4); background: color-mix(in srgb, var(--date) 5%, transparent); }
+.lead { font-size: clamp(1.08rem, 1.5vw, 1.3rem); font-weight: 200; line-height: 1.55; border-inline-start: 1px solid var(--ink); padding-inline-start: var(--space-4); }
 
 .ladder { display: grid; gap: var(--space-3); }
 .ladder article { border-top: 1px solid var(--line); padding-block-start: var(--space-3); }
-.ladder h4 { margin-block-end: var(--space-1); }
-.sample { color: var(--dim); font-size: .9rem; }
-.anno { display: inline-block; border-bottom: 1px solid var(--political); padding-inline: .16rem; margin-inline-end: .26rem; font: .71rem/1.4 var(--mono); color: var(--political); }
+.ladder h4 { margin-block-end: var(--space-1); font-family: var(--mono); font-weight: 400; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; }
+.sample { color: var(--dim); font-size: .92rem; }
+.anno { display: inline-block; border: 1px solid var(--political); padding: 0 .3rem; margin-inline-end: .3rem; font: 400 .6rem/1.6 var(--mono); letter-spacing: .1em; color: var(--political); vertical-align: .1em; }
 .model-text { white-space: pre-line; }
-.field > label, .exercise > label { display: block; font-weight: 600; }
+.field > label, .exercise > label { display: block; font: 400 .66rem/1.5 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
 .field > select, .exercise > textarea { display: block; width: 100%; margin-block-start: var(--space-1); }
-textarea { min-height: 8rem; resize: vertical; }
+textarea { min-height: 9rem; resize: vertical; line-height: 1.6; }
 .source .mono { display: block; color: var(--dim); }
 .chart { display: block; width: 100%; max-height: 210px; }
-.clock { font: clamp(2.75rem, 10vw, 7rem)/1.15 var(--mono); font-variant-numeric: tabular-nums; }
-.time-progress { max-width: 600px; }
+.clock { font: 100 clamp(3rem, 13vw, 9rem)/1.1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.time-progress { max-width: 640px; }
 .quiz-rubric { min-inline-size: 0; border: 1px solid var(--line); padding: var(--space-3); margin-inline: 0; margin-block-end: 0; }
-.quiz-rubric legend { max-inline-size: 100%; padding-inline: var(--space-1); }
+.quiz-rubric legend { max-inline-size: 100%; padding-inline: var(--space-1); font: 400 .66rem var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
 .quiz-rubric label { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-2); cursor: pointer; }
 .quiz-rubric label + label { margin-block-start: var(--space-2); }
 .quiz-rubric input { inline-size: 1rem; block-size: 1rem; margin: .3em 0 0; accent-color: var(--ink); }
 
+/* ---------- mindmap + timeline ---------- */
 .map-shell {
   border: 1px solid var(--line);
-  background: var(--surface) radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 20px 20px;
-  height: clamp(15rem, 58svh, 46rem);
+  background: var(--bg) radial-gradient(var(--ghost) 1px, transparent 1px) 0 0 / 22px 22px;
+  height: clamp(15rem, 62svh, 48rem);
 }
 .map-shell svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 .map-shell svg.drag { cursor: grabbing; }
 .map-node { cursor: pointer; }
-.map-node rect { fill: var(--surface); stroke: var(--tone, var(--line)); stroke-width: 1; }
-.map-node:focus rect, .map-node:hover rect { fill: var(--raised); stroke-width: 2; }
-.map-node text { font: 13px var(--mono); fill: var(--ink); pointer-events: none; }
+.map-node rect { fill: var(--bg); stroke: var(--tone, var(--line-strong)); stroke-width: 1; }
+.map-node:focus rect, .map-node:hover rect { fill: var(--raised); stroke-width: 1.6; }
+.map-node text { font: 300 13px var(--mono); fill: var(--ink); pointer-events: none; }
 .map-node text.small { font-size: 11px; }
-.treewire { fill: none; stroke: var(--strong); opacity: .55; }
-.arrowwire { fill: none; stroke: var(--date); stroke-width: 1.35; opacity: .76; }
+.treewire { fill: none; stroke: var(--strong); opacity: .45; }
+.arrowwire { fill: none; stroke: var(--date); stroke-width: 1.2; opacity: .7; }
 #main > :is(.map-shell, .timeline) + .panel { margin-block-start: var(--space-3); }
-.timeline {
-  display: flex;
-  overflow-x: auto;
-  padding-block: var(--space-2) var(--space-3);
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-}
+.timeline { display: flex; overflow-x: auto; padding-block: var(--space-2) var(--space-3); scroll-snap-type: x proximity; scrollbar-width: thin; }
 .time-node {
   position: relative;
   display: grid;
   align-content: start;
   gap: var(--space-1);
-  flex: 0 0 12rem;
-  min-height: 6.5rem;
-  padding: 1rem var(--space-2);
+  flex: 0 0 13rem;
+  min-height: 7rem;
+  padding: 1.1rem var(--space-2);
   border: 0;
-  border-top: 1px solid var(--strong);
-  border-radius: 0;
+  border-top: 1px solid var(--line-strong);
   background: transparent;
   text-align: start;
+  text-transform: none;
+  letter-spacing: .02em;
+  font: 300 .9rem/1.4 var(--sans);
   scroll-snap-align: center;
 }
-.time-node::before { content: ''; position: absolute; top: -5px; inset-inline-start: var(--space-2); width: 9px; height: 9px; border-radius: 50%; background: var(--tone, var(--date)); }
+.time-node::before { content: ''; position: absolute; top: -4px; inset-inline-start: var(--space-2); width: 7px; height: 7px; border-radius: 50%; background: var(--tone, var(--date)); box-shadow: 0 0 10px var(--tone, var(--date)); }
 .time-node:focus-visible { outline-offset: -3px; }
-.time-node.active { background: var(--raised); }
-.time-node:not(:disabled):hover { border-top-color: var(--tone, var(--date)); }
+.time-node.active { background: var(--bg-2); border-top-color: var(--ink); }
+.time-node:not(:disabled):hover { border-color: transparent; border-top-color: var(--tone, var(--date)); background: var(--bg-2); }
 .timeline-preview { min-height: 8rem; }
 .status { color: var(--economic); }
 .status:empty { margin-block-start: 0; }
-footer { border-top: 1px solid var(--line); padding-block: var(--space-4); margin-block-start: var(--space-5); color: var(--dim); }
-.skip { position: absolute; inset-inline-start: -10000px; }
-.skip:focus { position: fixed; inset-inline-start: 1rem; top: 1rem; z-index: 99; background: var(--surface); padding: var(--space-2); }
 
+/* ---------- new components ---------- */
+.intel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.intel > * { background: var(--bg); padding: var(--panel-padding); }
+.intel-head h3 { font: 100 clamp(1.6rem, 3vw, 2.6rem)/1.05 var(--sans); text-transform: uppercase; }
+.intel-head p { margin-block-start: var(--space-3); color: var(--dim); }
+.weights { display: grid; margin-block-start: var(--space-4); border-top: 1px solid var(--line); }
+.weights div { display: grid; grid-template-columns: 1.4fr 1fr 1fr .6fr; gap: .5rem; padding-block: .6rem; border-bottom: 1px solid var(--line); font: 300 .7rem/1.4 var(--mono); letter-spacing: .08em; color: var(--dim); }
+.weights div b { color: var(--ink); font-weight: 300; }
+.spec { display: grid; gap: 0; }
+.spec > div { display: grid; grid-template-columns: minmax(8rem, .8fr) minmax(0, 2fr); gap: var(--space-3); padding-block: .9rem; border-bottom: 1px solid var(--line); }
+.spec > div:first-child { padding-block-start: 0; }
+.spec dt { font: 400 .62rem/1.6 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+.spec dd { font-size: .96rem; }
+.views { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.views article { background: var(--bg); padding: var(--panel-padding); display: grid; gap: var(--space-2); align-content: start; }
+.views h4 { font: 200 1.35rem/1.15 var(--sans); }
+.views .mono { color: var(--faint); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; }
+.views blockquote { margin: 0; padding-inline-start: var(--space-3); border-inline-start: 1px solid var(--line-strong); font-weight: 300; }
+.views .use { color: var(--dim); font-size: .88rem; }
+
+.recall-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem); gap: var(--space-4); align-items: start; }
+.flash {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-4);
+  min-height: clamp(18rem, 46svh, 26rem);
+  padding: clamp(1.4rem, 4vw, 3rem);
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+.flash::before, .flash::after { content: ''; position: absolute; width: 14px; height: 14px; border-color: var(--ink); border-style: solid; }
+.flash::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+.flash::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+.flash-q { font: 200 clamp(1.4rem, 3.2vw, 2.4rem)/1.2 var(--sans); max-inline-size: 30ch; }
+.flash-a { font-size: clamp(1rem, 1.5vw, 1.15rem); border-top: 1px solid var(--line); padding-block-start: var(--space-3); animation: rise .5s var(--ease); }
+.flash-meta { display: flex; justify-content: space-between; gap: 1rem; font: 300 .6rem/1.4 var(--mono); letter-spacing: .26em; text-transform: uppercase; color: var(--faint); }
+.boxes { display: grid; gap: .5rem; }
+.boxes div { display: grid; grid-template-columns: 7.5rem 1fr 2rem; align-items: center; gap: .6rem; font: 300 .62rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.boxes i { display: block; height: 2px; background: var(--ink); transform-origin: left; transition: transform .6s var(--ease); }
+.boxes span:last-child { text-align: end; color: var(--ink); }
+.kbd { display: inline-block; min-width: 1.5em; padding: .05em .35em; border: 1px solid var(--line-strong); font: 300 .62rem/1.5 var(--mono); text-align: center; color: var(--dim); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+#main > * { animation: rise .7s var(--ease) both; }
+#main > :nth-child(2) { animation-delay: .05s; }
+#main > :nth-child(3) { animation-delay: .1s; }
+#main > :nth-child(4) { animation-delay: .15s; }
+
+footer { position: relative; z-index: 10; border-top: 1px solid var(--line); padding-block: var(--space-4) 4.5rem; color: var(--faint); }
+footer .frame { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font: 300 .6rem/1.6 var(--mono); letter-spacing: .26em; text-transform: uppercase; }
+.skip { position: absolute; inset-inline-start: -10000px; }
+.skip:focus { position: fixed; inset-inline-start: 1rem; top: 1rem; z-index: 300; background: var(--bg); padding: var(--space-2); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .head-meta { display: none; }
+  .head-row { grid-template-columns: 1fr auto; }
+  .hero-sub { grid-template-columns: minmax(0, 1fr); }
+  .hero-stats { text-align: start; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .intel, .recall-stage { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 760px) {
   .comparison, .split { grid-template-columns: minmax(0, 1fr); }
   .event-head { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
   .event-head .badge-row { grid-column: 1 / -1; }
-  .hero { min-height: 18rem; }
-  .hero canvas { width: 100%; opacity: .42; }
+  .hero { min-height: 34rem; }
+  .hero canvas { width: 100%; inset: 0; opacity: .5; }
+  .hud, .scroll-cue, .sec-tag { display: none; }
+  .spec > div { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  footer { padding-block-end: var(--space-4); }
 }
-
 @media (max-width: 600px) {
-  .head-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-  .head-row:has(#topics-select[hidden]) { grid-template-columns: minmax(0, 1fr) auto; }
+  .head-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding-block-start: .8rem; }
+  .head-tools { justify-self: stretch; }
+  .head-tools select { flex: 1; max-inline-size: none; }
   .grid, .definition { grid-template-columns: minmax(0, 1fr); }
   .definition { gap: var(--space-1); }
-  .titlebar { flex-direction: column; align-items: start; }
+  .titlebar { flex-wrap: wrap; }
+  .titlebar > div { flex-basis: 100%; order: 2; }
   .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); align-items: stretch; }
   .tabs button { padding-inline: var(--space-1); }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .weights div { grid-template-columns: 1.2fr 1fr 1fr .6fr; font-size: .62rem; }
 }
-
-@media (max-width: 430px) {
-  .event-head { grid-template-columns: minmax(0, 1fr); }
-}
-
+@media (max-width: 430px) { .event-head { grid-template-columns: minmax(0, 1fr); } }
 @media (max-height: 480px) {
   :root { scroll-padding-block-start: var(--space-3); }
   .site-head { position: static; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
-  summary { transition: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
 }
 
 @media print {
   :root, :root[data-theme] {
     color-scheme: light;
     scrollbar-gutter: auto;
-    --bg: #fff;
-    --surface: #fff;
-    --raised: #fff;
-    --ink: #111;
-    --dim: #333;
-    --line: #bbb;
-    --strong: #777;
-    --political: #17457c;
-    --military: #80191a;
-    --economic: #2a6240;
-    --social: #503076;
-    --ideological: #74285f;
-    --date: #65450e;
+    --bg: #fff; --bg-2: #fff; --surface: #fff; --raised: #fff; --ghost: #ddd;
+    --ink: #111; --dim: #333; --faint: #666; --line: #bbb; --line-strong: #888; --strong: #777;
+    --political: #17457c; --military: #80191a; --economic: #2a6240; --social: #503076; --ideological: #74285f; --date: #65450e;
     --panel-padding: .75rem;
     --space-5: var(--space-4);
   }
-  body { display: block; min-height: 0; }
+  body { display: block; min-height: 0; font-weight: 400; }
+  #bg, .grain, .vignette, .cursor, .hud, .progress-line, .marquee, .scroll-cue,
   .site-head, footer, button:not(.time-node, .linkbtn), .controls, .field, .search, .tabs, .hero canvas, .skip, textarea { display: none !important; }
+  #main > *, .reveal { animation: none; opacity: 1; transform: none; }
   .linkbtn { min-block-size: 0; padding: 0; border: 0; font: inherit; }
   .hero { min-height: 0; padding-block: 0 var(--space-3); }
-  .hero::after { display: none; }
+  h1 { font-size: 3rem; }
+  h2 { font-size: 1.8rem; }
   .frame { width: 100%; padding: 0; }
   h2, h3, h4, summary { break-after: avoid; }
-  .tile, .source, .definition, .ladder article, .time-node { break-inside: avoid; }
+  .tile, .source, .definition, .ladder article, .time-node, .views article { break-inside: avoid; }
   .event-head { grid-template-columns: minmax(0, 1.2fr) minmax(0, .7fr) minmax(0, 1fr); }
   .event-head .badge-row { grid-column: auto; }
   .map-shell { height: 470px; }
   .time-node { flex-basis: 8rem; }
   .timeline { flex-wrap: wrap; overflow: visible; }
-  .titlebar { padding-block-start: 0; }
-  .comparison { grid-template-columns: minmax(0, 1fr); }
+  .titlebar { padding-block-start: 0; margin-block-start: 0; }
+  .comparison, .intel { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress-line" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+
 <header class="site-head"><div class="frame"><div class="head-row">
-<a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">◈</span> History archive</a>
-<div class="head-tools"><label class="skip" for="topics-select">Current topic</label><select id="topics-select" aria-label="Current topic"></select><button id="theme" type="button">Light mode</button></div>
+<a class="brand" href="#home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27H3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 12 22.5 24h-13Z" fill="currentColor"/></svg>Interwar archive<sup>0470</sup></a>
+<div class="head-meta" aria-hidden="true"><span id="clock">00:00:00</span><span class="head-sep"></span><span>KQ <b>1</b>–<b>2</b></span><span class="head-sep"></span><b>EXAMS 2027–28</b></div>
+<div class="head-tools"><label class="skip" for="topics-select">Current topic</label><select id="topics-select" aria-label="Current topic"></select><button id="theme" type="button">Light</button></div>
 </div><nav id="nav" aria-label="Study pages"></nav></div></header>
 <main class="frame" id="main" tabindex="-1"></main>
-<footer><div class="frame mono">Cambridge IGCSE History · 0470 / 0977</div></footer>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<footer><div class="frame"><span>Cambridge IGCSE History · 0470 / 0977 · Option B · KQ 1–2</span><span>Aligned to the 2027–2028 syllabus</span></div></footer>
+<div class="hud hud-bl" aria-hidden="true"><span>SCROLL</span><b id="scroll-pct">000</b><span>%</span></div>
+<div class="hud hud-br" aria-hidden="true"><span id="hud-page">00 / OVERVIEW</span><span class="hud-tick"></span></div>
 
 <script>
 /* src/data/cards.js */
@@ -2584,8 +2815,8 @@ const judgements = {
 
 const syllabusMeta = {
   papers: [
-    ['Paper 1 · Structured questions', '2 h · 60 marks · 40%', 'Two Core questions (Section A) + one Depth Study question (Section B). Each: (a) 4, (b) 6, (c) 10. AO1 33% / AO2 67%.'],
-    ['Paper 2 · Document questions', '1 h 45 · 40 marks · 30%', 'One question, five parts, up to seven sources on the prescribed topic. AO3 80% / AO1 20%.'],
+    ['Paper 1 · Structured questions', '2 h · 60 marks · 40%', 'Section A: eight Core questions (four Option B — two from KQ1–3, two from KQ4–6); answer any two. Section B: one Depth Study question. Each: (a) 4, (b) 6, (c) 10. AO1 33% / AO2 67%.'],
+    ['Paper 2 · Document questions', '1 h 45 · 40 marks · 30%', 'One question, five parts, up to seven sources on the prescribed topic. AO3 80% / AO1 20%. 2028 Option B topics: Hitler’s foreign policy (June), the Cold War (November).'],
     ['Component 3 (coursework) or Paper 4', '40 marks · 30%', 'Your school chooses: coursework (up to 2000 words) or Paper 4 (alternative to coursework, 1 h).']
   ],
   aos: [
@@ -3893,6 +4124,140 @@ const examChecklist = [
   "Watch the clock: about 6 / 11 / 20 minutes per Paper 1 part; about 1 minute per mark on Paper 2 after reading."
 ];
 
+/* src/data/exam2028.js */
+/* Exam intelligence for 2027–2028, historians' interpretations, and the active-recall deck.
+   Source for examIntel: Cambridge IGCSE History 0470 syllabus for 2027 and 2028 (version 1, September 2024),
+   sections 2 (overview), 3 (Option B content) and 4 (details of the assessment). */
+
+const examIntel = {
+  headline: 'For 2028, Key Questions 1 and 2 are examined in Paper 1 (Section A). Paper 2 is set on a different Option B key question.',
+  facts: [
+    ['Paper 1 · Section A', 'Eight Core questions: four from Option A, four from Option B. In each option, two are set from key questions 1–3 and two from key questions 4–6. You answer any two.'],
+    ['What that means for you', 'Two of the four Option B questions come from Versailles, the League and Hitler’s foreign policy. Prepare all three so you always have a choice, and never rely on one topic appearing.'],
+    ['Question format', 'Every Paper 1 question is a structured essay in three parts: (a) 4 marks, (b) 6 marks, (c) 10 marks. All parts test AO1 and AO2 only — no sources.'],
+    ['Command words', 'Officially: Describe, Explain, Discuss. Also expect “How far do you agree …?” and “Write an account …”.'],
+    ['Paper 2 prescribed topics, 2028', 'Option B: Hitler’s foreign policy (June 2028) and Who was to blame for the Cold War? (November 2028; also March 2028, India only). Versailles and the League are not the Paper 2 topic in 2028.'],
+    ['Paper 2 prescribed topics, 2027', 'Option B: Was the Treaty of Versailles fair? (November 2027; also March 2027, India only). USSR control over Eastern Europe (June 2027).'],
+    ['Why the source packs here still matter', 'The Manchuria and Abyssinia packs train AO3 source skills that transfer to any prescribed topic, and the knowledge in them is examinable in Paper 1 (focus point 4 of the League).'],
+    ['Syllabus changes', 'The 2027–28 syllabus states there are no significant changes that affect teaching. Key questions, focus points and specified content are the same as 2024–26.']
+  ],
+  weights: [['Paper 1', '2 h', '60 marks', '40%'], ['Paper 2', '1 h 45', '40 marks', '30%'], ['Component 3 / Paper 4', '— / 1 h', '40 marks', '30%']]
+};
+
+/* Interpretations to strengthen a (c) judgement. Paper 1 does not require historians, but a named view,
+   used to sharpen your own argument, shows the examiner you are weighing rather than listing. */
+const historians = {
+  peace: [
+    ['J. M. Keynes', 'The Economic Consequences of the Peace, 1919', 'A “Carthaginian peace”: reparations were beyond Germany’s capacity and would wreck the European economy.', 'Contemporary British economist who resigned from the delegation. Use it for “too harsh” and for “could it be justified at the time?”.'],
+    ['Marshal Foch', 'French commander, 1919', '“This is not peace. It is an armistice for twenty years.” He thought the treaty far too lenient — France needed the Rhine frontier.', 'Shows French opinion judged the treaty too soft, the opposite of German opinion. Powerful for “fair to whom?”.'],
+    ['Philipp Scheidemann', 'German Chancellor, May 1919', '“What hand would not wither that binds itself and us in these fetters?” He resigned rather than sign.', 'Evidence for the Diktat view and for the treaty’s political impact on Weimar.'],
+    ['Harold Nicolson', 'Peacemaking 1919, published 1933', 'British delegate: the peacemakers arrived determined on a just and wise peace and left knowing the treaties were “neither just nor wise”.', 'Insider disillusion — but written in 1933, so shaped by hindsight.'],
+    ['Sally Marks', '“The Myths of Reparations”, 1978', 'Germany could have paid; the burden was manageable and Germany chose resistance and evasion over payment.', 'Revisionist challenge to Keynes. Use it to argue the hyperinflation of 1923 owed more to German policy than to the treaty itself.'],
+    ['Margaret MacMillan', 'Peacemakers / Paris 1919, 2001', 'The peacemakers did as well as was possible amid collapsing empires and furious public opinion; later disasters owed more to decisions in the 1930s.', 'The modern “justified in the circumstances” case. Pair with the Brest-Litovsk comparison.'],
+    ['A. J. P. Taylor', 'The Origins of the Second World War, 1961', 'The treaty lacked moral validity in German eyes from the start, so Germans felt no obligation to keep it.', 'Bridges KQ1 and KQ3: why resentment of Versailles fed later revisionism.']
+  ],
+  league: [
+    ['E. H. Carr', 'The Twenty Years’ Crisis, 1939', 'The League rested on a utopian belief in a natural harmony of interests between states; power, not principle, decided international politics.', 'The structural “failure was inevitable” argument (focus point 1).'],
+    ['F. P. Walters', 'A History of the League of Nations, 1952', 'Written by a former Deputy Secretary-General: the League’s social and humanitarian work was a lasting achievement even where its peacekeeping failed.', 'An insider — sympathetic, so weigh its provenance. Use for focus point 3.'],
+    ['A. J. P. Taylor', 'The Origins of the Second World War, 1961', '“The real death of the League was in December 1935, not in 1939 or 1945.” Hoare–Laval showed the great powers would sell out a member.', 'Use to argue Abyssinia, not Manchuria, was the decisive failure.'],
+    ['Zara Steiner', 'The Lights that Failed / The Triumph of the Dark, 2005–11', 'The League could only do what its leading members were willing to do; it reflected great-power politics rather than replacing it.', 'Supports “failure of will, not of machinery” — a strong (c) judgement.'],
+    ['Ruth Henig', 'The League of Nations, 2010', 'The League was not doomed from the start: it handled many 1920s disputes, but it was never designed to coerce great powers.', 'Use against “failure was inevitable”: it worked for the problems it was built for.'],
+    ['Susan Pedersen', '“Back to the League of Nations”, 2007; The Guardians, 2015', 'Judge the League by its technical, humanitarian and mandates work, which created lasting international institutions — not only by collective security.', 'Changes the criterion for “success” — an excellent analytical move.']
+  ]
+};
+
+/* Active recall deck: [focus id, prompt, answer]. Focus ids match data/syllabus.js. */
+const flashcards = [
+  // v1 — aims of the Big Three
+  ['v1', 'When did Wilson announce the Fourteen Points?', '8 January 1918 — ten months before the armistice.'],
+  ['v1', 'Which Fourteen Points matter most for Versailles?', '1 open diplomacy · 2 freedom of the seas · 3 free trade · 4 disarmament · self-determination (10, 13) · 14 a League of Nations.'],
+  ['v1', 'Give four of Clemenceau’s aims.', 'Rhineland as a separate buffer state; German army crippled; reparations for war damage; Alsace-Lorraine returned; Saar coal.'],
+  ['v1', 'Why did France want a harsh peace?', 'Invaded in 1870 and 1914; about 1.4 million soldiers dead; north-east France devastated; Germany still larger in population and industry.'],
+  ['v1', 'What was the Fontainebleau Memorandum?', 'Lloyd George’s memo of March 1919 warning that an unjust peace would provoke a war of revenge and push Germany towards Bolshevism.'],
+  ['v1', 'Why did Lloyd George want Germany to recover economically?', 'Germany was a major British trading partner (jobs, exports) and a stable Germany was a barrier to communism spreading west.'],
+  ['v1', 'What did Britain want at sea?', 'To keep naval supremacy: the German fleet reduced and German colonies removed. Britain rejected Wilson’s freedom of the seas.'],
+  ['v1', 'Why could Wilson afford to be idealistic?', 'The USA joined the war only in April 1917, was never invaded and lost far fewer men than Britain or France.'],
+  ['v1', 'What pressure was Lloyd George under at home?', 'He won the December 1918 election promising to make Germany pay; the public and press wanted a harsh peace.'],
+  ['v1', 'What weakened Wilson’s position at home?', 'The Democrats lost control of Congress in November 1918, so a Republican Senate could reject his treaty.'],
+
+  // v2 — why the victors did not get everything
+  ['v2', 'Clemenceau wanted a separate Rhineland state. What did he get instead?', 'A demilitarised Rhineland, Allied occupation of the west bank for 15 years, and an Anglo-American guarantee of France.'],
+  ['v2', 'Why did the guarantee to France collapse?', 'The US Senate rejected the treaty (November 1919 and March 1920), and Britain’s guarantee depended on America’s.'],
+  ['v2', 'Name two ways self-determination was not applied to Germans.', 'Union with Austria forbidden; Germans placed in Poland and Czechoslovakia; Danzig made a Free City.'],
+  ['v2', 'Why did Wilson accept compromises he disliked?', 'To secure the League, which he believed would correct the treaty’s faults later.'],
+  ['v2', 'Which Fourteen Point did Britain refuse outright?', 'Point 2, freedom of the seas — it threatened the Royal Navy’s blockade power.'],
+  ['v2', 'What happened to the German fleet at Scapa Flow?', 'Its crews scuttled it on 21 June 1919, a week before the treaty was signed.'],
+  ['v2', 'What did Lloyd George fail to achieve?', 'Moderate reparations and a quickly recovering Germany — though he gained the navy and colonial terms Britain wanted.'],
+
+  // v3 — impact on Germany to 1923
+  ['v3', 'Where and when was the treaty signed?', 'Hall of Mirrors, Versailles, 28 June 1919 — five years to the day after Sarajevo.'],
+  ['v3', 'What was Article 231?', 'The War Guilt Clause: Germany and its allies accepted responsibility for the war — the legal basis for reparations.'],
+  ['v3', 'How much were reparations, and when were they set?', '£6.6 billion (132 billion gold marks), fixed by the Reparations Commission in April 1921.'],
+  ['v3', 'German armed forces after Versailles?', 'Army 100,000, no conscription; no tanks, heavy artillery or air force; navy six battleships and no submarines.'],
+  ['v3', 'Territorial losses (textbook figures)?', 'About 13% of European territory, 10% of population, 26% of coal and 75% of iron ore — plus all colonies.'],
+  ['v3', 'What was the Kapp Putsch?', 'March 1920: Freikorps seized Berlin to install Wolfgang Kapp; defeated by a general strike of Berlin workers.'],
+  ['v3', 'Which politicians were assassinated, and why?', 'Erzberger (1921), who signed the armistice, and Rathenau (1922), the foreign minister — killed by nationalists as “November criminals”.'],
+  ['v3', 'Why did France and Belgium occupy the Ruhr?', 'Germany fell behind with reparations deliveries; troops entered in January 1923 to take coal and goods directly.'],
+  ['v3', 'How did passive resistance cause hyperinflation?', 'The government paid striking Ruhr workers by printing money while losing Ruhr output and tax revenue.'],
+  ['v3', 'How bad was hyperinflation at its peak?', 'November 1923: one US dollar bought about 4.2 trillion marks.'],
+  ['v3', 'Who lost and who gained from hyperinflation?', 'Lost: savers, pensioners, people on fixed incomes, the middle classes. Gained: debtors, mortgage holders, some industrialists.'],
+  ['v3', 'How was the 1923 crisis brought under control?', 'Stresemann called off passive resistance (September) and introduced the Rentenmark (November). The Dawes Plan followed in 1924.'],
+  ['v3', 'What was the “stab in the back” myth?', 'The claim that the army was undefeated in 1918 and betrayed by the politicians who signed the armistice and treaty.'],
+  ['v3', 'Why did Germans call the treaty a Diktat?', 'Germany was excluded from negotiations and forced to sign under threat of renewed war and blockade.'],
+  ['v3', 'What was the Munich Putsch?', '8–9 November 1923: Hitler’s failed attempt to seize power in Bavaria, exploiting anger over the Ruhr and inflation.'],
+
+  // v4 — justified at the time?
+  ['v4', 'What did Brest-Litovsk (March 1918) take from Russia?', 'Poland, the Baltic lands and Ukraine — about a third of its population and much of its coal and industry. Germany’s own idea of a victor’s peace.'],
+  ['v4', 'What did Keynes call the treaty?', 'A “Carthaginian peace” (The Economic Consequences of the Peace, 1919) — too harsh to be workable.'],
+  ['v4', 'What did Foch say about it?', '“This is not peace. It is an armistice for twenty years.” — he thought it too lenient.'],
+  ['v4', 'Give two arguments that the treaty was justified in 1919.', 'Germany had imposed Brest-Litovsk; France’s land was devastated while Germany’s was not; Germany kept its unity and most of its industry.'],
+  ['v4', 'Give two arguments it was unjust even by 1919 standards.', 'Germany was excluded from talks; self-determination was denied to Germans; disarmament was imposed on Germany alone.'],
+
+  // l1 — organisation and membership
+  ['l1', 'When did the League begin, and where was it based?', '10 January 1920; headquarters in Geneva, Switzerland.'],
+  ['l1', 'How many founding members?', '42 members at the start.'],
+  ['l1', 'Who were the permanent members of the Council?', 'Britain, France, Italy and Japan — Germany joined in 1926.'],
+  ['l1', 'Why did unanimity matter?', 'Council and Assembly decisions had to be unanimous, so one member could block action and decisions were slow.'],
+  ['l1', 'What were the League’s three steps of collective security?', 'Moral condemnation → economic sanctions (Article 16) → military force — but it had no army of its own.'],
+  ['l1', 'Why did the USA never join?', 'The Senate rejected the treaty: isolationism, fear of Article 10 dragging the USA into wars, and Republican opposition to Wilson.'],
+  ['l1', 'When did major powers join or leave?', 'Germany joined 1926, left 1933; Japan left March 1933; USSR joined 1934; Italy left 1937.'],
+  ['l1', 'Name four League agencies or commissions.', 'International Labour Organisation, Health Organisation, Refugees Commission, Slavery Commission, Mandates Commission, Permanent Court of International Justice.'],
+
+  // l2 — peacekeeping in the 1920s
+  ['l2', 'Vilna, 1920 — what happened?', 'Polish forces under Żeligowski seized Vilna from Lithuania. The League protested but did nothing effective; Poland kept it. Failure.'],
+  ['l2', 'Åland Islands, 1920–21 — outcome?', 'The League awarded them to Finland, demilitarised, with protection for the Swedish-speaking islanders; Sweden accepted. Success.'],
+  ['l2', 'Upper Silesia, 1921?', 'A plebiscite was held and the League partitioned the area between Germany and Poland; both accepted. Success, but resented by Germans.'],
+  ['l2', 'Corfu, 1923 — what happened?', 'Italian general Tellini was murdered in Greece (27 August); Mussolini bombarded and occupied Corfu. The Conference of Ambassadors made Greece pay 50 million lire. Failure.'],
+  ['l2', 'Greece and Bulgaria, 1925?', 'Greece invaded Bulgaria after a border incident; the League ordered a withdrawal; Greece complied and was fined £45,000. Success.'],
+  ['l2', 'Why did the League succeed with Bulgaria but fail at Corfu?', 'Greece was a small power without a Council seat; Italy was a great power that sat on the Council.'],
+  ['l2', 'Why do Locarno (1925) and Kellogg–Briand (1928) weaken the “League success” argument?', 'Major powers made these agreements outside the League, showing they did not trust it for their own security.'],
+  ['l2', 'Mosul, 1924–26?', 'The League awarded Mosul to British-mandated Iraq rather than Turkey; Turkey accepted in 1926.'],
+
+  // l3 — humanitarian work
+  ['l3', 'What did Nansen achieve for refugees and prisoners of war?', 'About 425,000 prisoners returned home (1920–22); the Nansen passport gave stateless refugees an identity document.'],
+  ['l3', 'What did the Health Organisation do?', 'Under Rajchman it fought typhus epidemics in eastern Europe and worked on leprosy and malaria; it became the basis of the WHO.'],
+  ['l3', 'Slavery — a key statistic?', 'The League freed about 200,000 slaves in Sierra Leone.'],
+  ['l3', 'Tanganyika railway?', 'League pressure cut the death rate among workers from 50% to 4%.'],
+  ['l3', 'Give one ILO success and one failure.', 'Success: a 1921 convention banning white lead paint. Failure: most members would not adopt a 48-hour week or an 8-hour day.'],
+  ['l3', 'Why is humanitarian work important for a (c) judgement?', 'It succeeded because states’ interests were not in conflict — showing the League worked where co-operation was cheap, and failed where it was costly.'],
+
+  // l4 — the Depression and the 1930s
+  ['l4', 'When was the Wall Street Crash?', 'October 1929.'],
+  ['l4', 'How did the Depression make the League’s work harder?', 'Trade collapsed, so members would not risk sanctions; unemployment helped extremists win power (Japan, Germany); Britain and France looked inward.'],
+  ['l4', 'What was the Mukden Incident?', '18 September 1931: Japanese officers blew up part of the South Manchurian Railway and blamed China, then occupied Manchuria.'],
+  ['l4', 'What was Manchukuo?', 'A Japanese puppet state created in Manchuria in 1932, with Puyi as nominal ruler.'],
+  ['l4', 'Lytton Report — what happened next?', 'Published October 1932, it condemned Japan. The Assembly accepted it 42–1 (February 1933) and Japan left the League in March 1933.'],
+  ['l4', 'Why did the League not act over Manchuria?', 'Far away; Britain and France lacked forces there and were hit by the Depression; the USA, Japan’s main trading partner, was not a member.'],
+  ['l4', 'What was the Wal Wal incident?', 'December 1934: a clash between Italian and Abyssinian troops at an oasis, which Mussolini used as an excuse to prepare invasion.'],
+  ['l4', 'When did Italy invade Abyssinia?', '3 October 1935.'],
+  ['l4', 'What did the Abyssinia sanctions leave out?', 'Oil, coal and steel were not banned, and Britain kept the Suez Canal open to Italian ships.'],
+  ['l4', 'What was the Hoare–Laval Plan?', 'December 1935: Britain and France secretly proposed giving Italy about two-thirds of Abyssinia. It leaked, causing outrage; Hoare resigned.'],
+  ['l4', 'Why were Britain and France reluctant to act against Mussolini?', 'They wanted him as an ally against Hitler (Stresa Front, April 1935).'],
+  ['l4', 'What did Haile Selassie warn the League in June 1936?', '“It is us today. It will be you tomorrow.”'],
+  ['l4', 'Consequences of the Abyssinian crisis?', 'Sanctions lifted July 1936; Hitler remilitarised the Rhineland (March 1936) during the crisis; Italy moved towards Germany (Rome–Berlin Axis, 1936).'],
+  ['l4', 'What happened to the World Disarmament Conference?', 'It met from 1932; Germany walked out in October 1933 and left the League. Conference collapsed in 1934.']
+];
+
 /* src/js/core.js */
 /* Core: shared state, storage, HTML helpers and the page/action registry.
    Load order (see index.html): data/*.js → core.js → pages/*.js → main.js.
@@ -3932,7 +4297,9 @@ let view = 'home';
 const E = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const $ = selector => main.querySelector(selector);
 const rows = () => cards.filter(c => c.topic === topic).sort((a, b) => a.sort.localeCompare(b.sort));
-const title = (name, description = '') => `<div class="titlebar"><div><h2>${E(name)}</h2>${description ? `<p class="muted">${E(description)}</p>` : ''}</div><button data-do="print">Print</button></div>`;
+const navPages = () => App.pages.filter(p => p.nav !== false);
+const pageNumber = id => String(Math.max(0, navPages().findIndex(p => p.id === id))).padStart(2, '0');
+const title = (name, description = '', tag = '') => `<div class="titlebar"><span class="sec-index">${pageNumber(view)}</span><div><h2 data-scramble>${E(name)}</h2>${description ? `<p class="muted">${E(description)}</p>` : ''}</div>${tag ? `<span class="sec-tag">${E(tag)}</span>` : ''}<button data-do="print">Print</button></div>`;
 const tone = theme => `style="--tone:var(--${theme})"`;
 const badges = values => `<span class="badge-row">${values.map(t => `<span class="badge" ${tone(t)}>${t}</span>`).join('')}</span>`;
 const jump = (id, label = cardIndex[id].title) => `<button class="linkbtn" data-event="${id}">${E(label)}</button>`;
@@ -3958,7 +4325,7 @@ function exercise(id, prompt, model) {
 
 /* ---------- shell: nav + theme ---------- */
 function showNav() {
-  nav.innerHTML = App.pages.filter(p => p.nav !== false).map(p => `<button data-view="${p.id}" ${p.id === view ? 'aria-current="page"' : ''}>${E(p.label)}</button>`).join('');
+  nav.innerHTML = navPages().map((p, i) => `<button data-view="${p.id}" ${p.id === view ? 'aria-current="page"' : ''}><span class="nav-index">${String(i).padStart(2, '0')}</span>${E(p.label)}</button>`).join('');
   topicSelect.innerHTML = Object.entries(topics).map(([id, t]) => `<option value="${id}">${E(t.title)}</option>`).join('');
   topicSelect.value = topic;
   topicSelect.hidden = view === 'paper2';
@@ -3978,58 +4345,74 @@ function showNav() {
 const themeBtn = document.querySelector('#theme');
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
-  themeBtn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+  themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+  themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   writeStore('theme', t);
-  if (typeof drawHero === 'function' && $('#hero-art')) drawHero();
 }
 
 /* src/js/pages/home.js */
-function home(){
- return `<section class="hero"><canvas id="hero-art" aria-hidden="true"></canvas><div class="eyebrow">Cambridge IGCSE · 0470 / 0977</div><h1>The interwar<br>years</h1><span class="date">1919–1936</span><p>Learn the events, connect the evidence and practise writing for Papers 1 and 2.</p></section>
- <div class="section-heading"><h2>Topic overview</h2><button data-do="print">Print</button></div>
- <div class="section grid">${Object.entries(topics).map(([id,t])=>{
-   const all=cards.filter(c=>c.topic===id), done=all.filter(c=>reviewed.has(c.id)).length;
-   return `<article class="tile"><span class="date">${t.period}</span><h3>${t.title}</h3><p>${t.summary}</p><small>${t.question}</small>${list(t.outline.map(E))}<progress class="progress" max="${all.length}" value="${done}" aria-label="${E(t.title)} progress"></progress><span class="mono muted">${done} / ${all.length} reviewed</span><div class="controls"><button class="primary" data-topic="${id}" data-view="events">Open event cards</button><button data-topic="${id}" data-view="map">Mindmap</button></div></article>`;
- }).join('')}</div>
- ${block('Search all event cards',`<div class="search"><input type="search" id="search" placeholder="Search an event, person, place or term" aria-label="Search all event cards"></div><div id="search-results" class="results" aria-live="polite"></div>`)}
- ${block('Start here',`<div class="panel">${textList(['Revision notes — the official focus points, each with the argument, the evidence and a model judgement.','Event cards, Mindmap, Timeline and Link maps — learn and connect the knowledge.','Exam technique — what earns marks, and the analytical moves behind A* answers.','Paper 1 — model answers and mark-scheme ladders. Paper 2 — Manchuria and Abyssinia source packs and model answers.','Self-test and Timer — practise under exam conditions.'],'ol')}</div>`)}
- ${block('Scope',`<p>${E(syllabusMeta.scopeNote)}</p><p>Historical coverage ends with Abyssinia in July 1936. Textbook references use the printed page numbers.</p>`)}`;
-}
-function search(q){
- const words=q.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
- const results=$('#search-results');
- if(!words.length){results.innerHTML='';return;}
- const hits=cards.filter(c=>words.every(w=>JSON.stringify(c).toLocaleLowerCase().includes(w)));
- results.innerHTML=`<p class="muted">${hits.length} matching event cards</p>`+hits.map(c=>`<button class="result" data-event="${c.id}">${E(c.title)} <span class="date">${E(c.date)}</span></button>`).join('');
-}
-function drawHero(){
- const canvas=$('#hero-art');
- if(!canvas)return;
- const context=canvas.getContext('2d');
- const ratio=devicePixelRatio || 1;
- const {width,height}=canvas.getBoundingClientRect();
- if(!width||!height)return;
- canvas.width=width*ratio; canvas.height=height*ratio;
- context.scale(ratio,ratio);
- const colors=getComputedStyle(document.documentElement);
- const clr=name=>colors.getPropertyValue(name).trim();
- context.strokeStyle=clr('--line');context.lineWidth=1;
- for(let x=0;x<width;x+=23){context.beginPath();context.moveTo(x,0);context.lineTo(x,height);context.stroke();}
- for(let y=0;y<height;y+=23){context.beginPath();context.moveTo(0,y);context.lineTo(width,y);context.stroke();}
- const key=[['1919',.19,.48],['1923',.39,.32],['1929',.57,.62],['1931',.68,.44],['1936',.86,.31]];
- context.strokeStyle=clr('--strong');
- context.beginPath();key.forEach(([,x,y],i)=>i?context.lineTo(x*width,y*height):context.moveTo(x*width,y*height));context.stroke();
- key.forEach(([year,x0,y0],i)=>{
-  const x=x0*width,y=y0*height;
-  context.strokeStyle=clr('--strong');context.strokeRect(x-10,y-10,20,20);
-  context.fillStyle=clr(i===key.length-1?'--military':'--date');context.fillRect(x-3,y-3,6,6);
-  context.font='12px monospace';context.fillText(year,x+13,y-12);
- });
+/* Overview: hero with the rotating globe, 2028 exam intelligence, the two key questions, search and the study loop. */
+
+const secHead = (n, name, tag = '', extra = '') => `<div class="section-heading"><span class="sec-index">${n}</span><h2 data-scramble>${E(name)}</h2>${tag ? `<span class="sec-tag">${E(tag)}</span>` : ''}${extra}</div>`;
+
+function home() {
+  const ticker = ['Fourteen Points', 'Versailles', 'Diktat', 'Kapp Putsch', 'Ruhr', 'Hyperinflation', 'Geneva', 'Åland', 'Corfu', 'Locarno', 'Wall Street', 'Mukden', 'Lytton', 'Wal Wal', 'Hoare–Laval', 'Addis Ababa'];
+  const tickerHtml = ticker.map(w => `<span>${E(w)} <i>/</i></span>`).join('');
+  const stats = [[cards.length, 'Event cards'], [syllabus.reduce((n, k) => n + k.focus.length, 0), 'Focus points'], [bank.length, 'Model answers'], [flashcards.length, 'Recall cards']];
+  const studyLoop = [
+    ['Learn', 'Revision notes for each focus point: the argument, the evidence, both sides, a judgement.', 'notes'],
+    ['Retrieve', 'Recall drill — spaced flashcards until every fact is automatic.', 'recall'],
+    ['Connect', 'Event cards, mindmap, timeline and link maps: causes, consequences, comparisons.', 'events'],
+    ['Write', 'Paper 1 model answers with AO annotations, then timed self-tests against the levels.', 'paper1'],
+    ['Polish', 'Exam technique: command words, analytical moves and sentence upgrades.', 'technique']
+  ];
+  return `<section class="hero">
+    <canvas id="hero-art" aria-hidden="true"></canvas>
+    <div class="eyebrow"><span>Cambridge IGCSE History</span><span>0470 / 0977</span><span>Option B · KQ 1–2</span></div>
+    <h1 data-scramble>Interwar</h1>
+    <div class="hero-year" aria-hidden="true">1919—1936</div>
+    <div class="hero-sub">
+      <div>
+        <p>Was the Treaty of Versailles fair? Was the League of Nations a success? Every focus point, argued and evidenced, with practice for the 2027–2028 exams.</p>
+        <div class="controls" style="margin-top:1.5rem"><button class="primary" data-view="notes">Start revising</button><button data-view="recall">Recall drill</button><button data-view="paper1">Paper 1</button></div>
+      </div>
+      <div class="hero-stats">${stats.map(([n, l]) => `<div><b>${n}</b><span>${E(l)}</span></div>`).join('')}</div>
+    </div>
+  </section>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">${tickerHtml}${tickerHtml}</div></div>
+
+  ${secHead('01', 'Exam intelligence', 'Verified · 2027–28 syllabus')}
+  <div class="intel">
+    <div class="intel-head"><h3>What 2028 will ask of you</h3><p>${E(examIntel.headline)}</p>
+      <div class="weights">${examIntel.weights.map(([p, t, m, w]) => `<div><b>${E(p)}</b><span>${E(t)}</span><span>${E(m)}</span><b>${E(w)}</b></div>`).join('')}</div></div>
+    <dl class="spec">${examIntel.facts.map(([k, d]) => `<div><dt>${E(k)}</dt><dd>${E(d)}</dd></div>`).join('')}</dl>
+  </div>
+
+  ${secHead('02', 'Key questions', 'Two of six · Option B', '<button data-do="print">Print</button>')}
+  <div class="grid">${Object.entries(topics).map(([id, t], i) => {
+    const all = cards.filter(c => c.topic === id), done = all.filter(c => reviewed.has(c.id)).length;
+    return `<article class="tile"><span class="date">KQ ${i + 1} · ${t.period}</span><h3>${t.title}</h3><p>${t.summary}</p><small>${t.question}</small>${list(t.outline.map(E))}<progress class="progress" max="${all.length}" value="${done}" aria-label="${E(t.title)} progress"></progress><span class="mono muted">${done} / ${all.length} reviewed</span><div class="controls"><button class="primary" data-topic="${id}" data-view="notes">Notes</button><button data-topic="${id}" data-view="events">Event cards</button><button data-topic="${id}" data-view="map">Mindmap</button></div></article>`;
+  }).join('')}</div>
+
+  ${secHead('03', 'Search the archive', `${cards.length} event cards`)}
+  <div class="search"><input type="search" id="search" placeholder="An event, person, place or term — try “Corfu” or “Article 231”" aria-label="Search all event cards"></div><div id="search-results" class="results" aria-live="polite"></div>
+
+  ${secHead('04', 'The study loop', 'Learn → retrieve → write')}
+  <div class="tiles">${studyLoop.map(([n, d, v], i) => `<article class="tile"><span class="sec-index">0${i + 1}</span><h3>${E(n)}</h3><p class="muted">${E(d)}</p><div class="controls"><button data-view="${v}">Open</button></div></article>`).join('')}</div>
+
+  <p class="note">${E(syllabusMeta.scopeNote)} Historical coverage ends with Abyssinia in July 1936. Textbook references use the printed page numbers.</p>`;
 }
 
-registerPage('home', { label: 'Overview', render: home, after: drawHero });
+function search(q) {
+  const words = q.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  const results = $('#search-results');
+  if (!words.length) { results.innerHTML = ''; return; }
+  const hits = cards.filter(c => words.every(w => JSON.stringify(c).toLocaleLowerCase().includes(w)));
+  results.innerHTML = `<p class="mono muted" style="padding:.6rem 0">${hits.length} MATCHING EVENT CARDS</p>` + hits.map(c => `<button class="result" data-event="${c.id}">${E(c.title)} <span class="date">${E(c.date)}</span></button>`).join('');
+}
+
+registerPage('home', { label: 'Overview', render: home, after: () => FX.globe($('#hero-art')) });
 onInput('search', field => search(field.value));
-window.addEventListener('resize', () => { if (view === 'home') drawHero(); });
 
 /* src/js/pages/notes.js */
 /* Revision notes: the official key questions and focus points, each with an argued summary,
@@ -4052,15 +4435,100 @@ function focusNote(f) {
 
 function notesPage() {
   const k = syllabus.find(s => s.topic === topic) || syllabus[0];
-  return title('Revision notes · ' + k.kq, 'Organised by the official syllabus focus points — every Paper 1 question is set on one of these') +
+  return title(k.kq, 'Revision notes organised by the official focus points — every Paper 1 question is set on one of these.', `KQ ${syllabus.indexOf(k) + 1} · ${k.focus.length} focus points`) +
     `<p class="note">${E(syllabusMeta.scopeNote)}</p>` +
     block('Specified content (what can be examined)', `<div class="panel">${textList(k.specified)}</div>`) +
     block('Focus points', `<div class="controls">${k.focus.map(f => `<button class="linkbtn" data-do="scroll-focus" data-id="${f.id}">${E(f.q)}</button>`).join('')}</div>` + k.focus.map(focusNote).join('')) +
+    block('How historians see it — use a view to sharpen your judgement', `<p class="muted">Paper 1 does not require historians. But naming a view and then testing it with evidence is a fast way to show the examiner you are evaluating, not listing.</p><div class="views">${(historians[k.topic] || []).map(([who, when, claim, use]) => `<article><h4>${E(who)}</h4><span class="mono">${E(when)}</span><blockquote>${E(claim)}</blockquote><p class="use">${E(use)}</p></article>`).join('')}</div>`) +
+    block('Drill this key question', `<div class="controls"><button class="primary" data-do="recall-scope" data-id="${k.topic}">Recall drill · ${E(k.kq)}</button><button data-view="paper1">Paper 1 model answers</button><button data-view="quiz">Self-test</button></div>`) +
     `<div class="controls"><span class="muted">Switch key question:</span>${syllabus.map(s => `<button data-topic="${s.topic}" data-view="notes" ${s.topic === topic ? 'aria-pressed="true"' : ''}>${E(s.kq)}</button>`).join('')}</div>`;
 }
 
 registerPage('notes', { label: 'Revision notes', render: notesPage });
 registerAction('scroll-focus', b => { $('#focus-' + b.dataset.id)?.scrollIntoView({ block: 'start' }); });
+
+/* src/js/pages/recall.js */
+/* Recall drill: spaced-repetition flashcards (Leitner boxes 0–4) from data/exam2028.js.
+   A card you know moves up a box and comes back less often; a card you miss drops to box 0.
+   Keyboard: Space = show answer, 1 = again, 2 = unsure, 3 = got it. */
+
+const recallBoxes = readStore('recall', {});           // card key → box 0..4
+const recallKey = c => c[0] + ':' + c[1].slice(0, 40);
+const boxNames = ['New / missed', 'Learning', 'Familiar', 'Secure', 'Mastered'];
+const recall = { scope: readStore('recall-scope', 'all'), card: null, shown: false, streak: 0, seen: 0 };
+
+function recallPool() {
+  const s = recall.scope;
+  return flashcards.filter(c => s === 'all' || c[0] === s || (s === 'peace' && c[0][0] === 'v') || (s === 'league' && c[0][0] === 'l'));
+}
+function pickCard() {
+  const pool = recallPool();
+  if (!pool.length) return null;
+  // Weight low boxes heavily: box 0 ×16, 1 ×8, 2 ×4, 3 ×2, 4 ×1. Avoid immediate repeats.
+  const weighted = pool.flatMap(c => Array(2 ** (4 - (recallBoxes[recallKey(c)] ?? 0))).fill(c)).filter(c => c !== recall.card);
+  return (weighted.length ? weighted : pool)[Math.floor(Math.random() * (weighted.length || pool.length))];
+}
+const focusName = id => syllabus.flatMap(k => k.focus).find(f => f.id === id)?.q || '';
+
+function recallStats() {
+  const pool = recallPool();
+  const counts = [0, 0, 0, 0, 0];
+  pool.forEach(c => counts[recallBoxes[recallKey(c)] ?? 0]++);
+  return `<div class="boxes">${counts.map((n, i) => `<div><span>${boxNames[i]}</span><i style="transform:scaleX(${pool.length ? n / pool.length : 0})"></i><span>${n}</span></div>`).join('')}</div>
+    <p class="mono muted">${counts[4] + counts[3]} / ${pool.length} secure · session ${recall.seen} · streak ${recall.streak}</p>`;
+}
+
+function recallCard() {
+  const c = recall.card;
+  if (!c) return '<p>No cards in this scope.</p>';
+  const box = recallBoxes[recallKey(c)] ?? 0;
+  return `<article class="flash" aria-live="polite">
+    <div class="flash-meta"><span>${E(c[0].toUpperCase())} · ${E(focusName(c[0]).slice(0, 60))}${focusName(c[0]).length > 60 ? '…' : ''}</span><span>Box ${box}</span></div>
+    <p class="flash-q">${E(c[1])}</p>
+    ${recall.shown ? `<p class="flash-a">${E(c[2])}</p>` : '<p class="muted">Say or write the answer in full, then reveal.</p>'}
+    <div class="controls">${recall.shown
+      ? `<button data-do="recall-grade" data-g="0">Again <span class="kbd">1</span></button><button data-do="recall-grade" data-g="1">Unsure <span class="kbd">2</span></button><button class="primary" data-do="recall-grade" data-g="2">Got it <span class="kbd">3</span></button>`
+      : `<button class="primary" data-do="recall-show">Reveal answer <span class="kbd">Space</span></button><button data-do="recall-skip">Skip</button>`}</div>
+  </article>`;
+}
+
+function recallPage() {
+  recall.card ||= pickCard();
+  const scopes = [['all', 'Both KQs'], ['peace', 'KQ1 Versailles'], ['league', 'KQ2 League'], ...syllabus.flatMap(k => k.focus.map(f => [f.id, f.id.toUpperCase()]))];
+  return title('Recall drill', 'Active recall with spaced repetition. Testing yourself beats rereading: every card you get right comes back less often, every miss comes straight back.', `${flashcards.length} cards`) +
+    `<div class="tabs" role="group" aria-label="Card scope">${scopes.map(([id, l]) => `<button data-do="recall-scope" data-id="${id}" ${recall.scope === id ? 'aria-pressed="true"' : ''}>${E(l)}</button>`).join('')}</div>
+    <div class="recall-stage"><div id="recall-card">${recallCard()}</div><aside class="panel"><h4>Progress</h4><div id="recall-stats">${recallStats()}</div><div class="controls"><button data-do="recall-reset">Reset progress</button></div></aside></div>
+    <p class="note"><strong>How to use it:</strong> answer out loud or on paper <em>before</em> revealing. Mark “Got it” only if you had the precise detail — the date, the number, the name. Ten minutes a day, every day, beats two hours once a week.</p>`;
+}
+
+function redrawRecall() {
+  const card = $('#recall-card'), stats = $('#recall-stats');
+  if (card) card.innerHTML = recallCard();
+  if (stats) stats.innerHTML = recallStats();
+}
+registerAction('recall-show', () => { recall.shown = true; redrawRecall(); });
+registerAction('recall-skip', () => { recall.card = pickCard(); recall.shown = false; redrawRecall(); });
+registerAction('recall-grade', b => {
+  const k = recallKey(recall.card), g = +b.dataset.g, box = recallBoxes[k] ?? 0;
+  recallBoxes[k] = g === 2 ? Math.min(4, box + 1) : g === 1 ? Math.max(1, box) : 0;
+  recall.streak = g === 2 ? recall.streak + 1 : 0;
+  recall.seen++;
+  writeStore('recall', recallBoxes);
+  recall.card = pickCard(); recall.shown = false; redrawRecall();
+});
+registerAction('recall-scope', b => { recall.scope = b.dataset.id; writeStore('recall-scope', recall.scope); recall.card = pickCard(); recall.shown = false; route('recall'); });
+registerAction('recall-reset', () => {
+  if (!confirm('Reset all recall progress?')) return;
+  Object.keys(recallBoxes).forEach(k => delete recallBoxes[k]);
+  writeStore('recall', recallBoxes); redrawRecall();
+});
+document.addEventListener('keydown', e => {
+  if (view !== 'recall' || e.target.closest?.('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === ' ' && !recall.shown && !e.target.closest?.('button')) { e.preventDefault(); App.actions['recall-show'](); }
+  else if (recall.shown && ['1', '2', '3'].includes(e.key)) App.actions['recall-grade']({ dataset: { g: String(+e.key - 1) } });
+});
+
+registerPage('recall', { label: 'Recall drill', render: recallPage });
 
 /* src/js/pages/events.js */
 function eventLink(e,isCause){
@@ -4344,7 +4812,8 @@ function techniquePage() {
     'Part (c): Level 5 (10) = both sides explained AND evaluated; Level 4 (7–9) = both sides explained; Level 3 (4–6) = one side explained.',
     'The jump from Level 4 to Level 5 is the conclusion: it must explain WHY one side outweighs the other — a summary is not evaluation.'
   ];
-  return title('Exam technique', 'What the examiners reward, and how to write it') +
+  return title('Exam technique', 'What the examiners reward, and how to write it.', 'AO1 · AO2 · AO3') +
+    block('2027–28 exam intelligence', `<p class="lead">${E(examIntel.headline)}</p><dl class="spec">${examIntel.facts.map(([k, d]) => `<div><dt>${E(k)}</dt><dd>${E(d)}</dd></div>`).join('')}</dl>`) +
     block('How the IGCSE is assessed', `<div class="tiles">${syllabusMeta.papers.map(([n, m, d]) => `<article class="panel"><h4>${E(n)}</h4><p class="mono">${E(m)}</p><p>${E(d)}</p></article>`).join('')}</div>`) +
     block('Assessment objectives — what marks are actually for', `<div class="panel">${defs(syllabusMeta.aos)}<p class="note">AO2 (explanation and judgement) is the largest objective, and two-thirds of Paper 1. Knowing facts is necessary; <strong>using</strong> them to explain and judge is what earns the top grades.</p></div>`) +
     block('Command words', `<div class="panel">${defs(syllabusMeta.commandWords)}</div>`) +
@@ -4500,7 +4969,8 @@ function sourceDrill() {
 }
 
 function paper2() {
-  return title('Paper 2 · Source analysis', 'League of Nations · Manchuria and Abyssinia') +
+  return title('Paper 2 · Source analysis', 'League of Nations · Manchuria and Abyssinia', '1 h 45 · 40 marks · 30%') +
+    `<p class="note"><strong>Which topic is set?</strong> Paper 2 uses one prescribed key question per series. For Option B: <strong>November 2027</strong> — Was the Treaty of Versailles fair? · <strong>June 2028</strong> — Hitler’s foreign policy · <strong>November 2028</strong> — Who was to blame for the Cold War? These League packs train the source skills (AO3) that transfer to any topic, and their content is examinable in Paper 1.</p>` +
     `<div class="controls" role="group" aria-label="Jump to a source pack">
       ${paper2Packs.map(pack => `<button data-do="paper2-jump" data-id="${E(pack.id)}">${E(pack.name)}</button>`).join('')}
     </div>` +
@@ -4716,6 +5186,257 @@ registerAction('pause-timer', pauseTimer);
 registerAction('reset-timer', resetTimer);
 onChange('preset', field => { timer.selection = field.value; timer.total = Number(field.value); resetTimer(); });
 
+/* src/js/fx.js */
+/* Visual effects: background particle field, hero globe, custom cursor, heading scramble,
+   scroll reveal, scroll HUD, header state and clock. Purely decorative — every effect is guarded,
+   respects prefers-reduced-motion, and the app works without any of it. */
+
+const FX = (() => {
+  const root = document.documentElement;
+  const has = name => typeof window[name] === 'function';
+  const reduced = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const fine = () => !!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+  const raf = fn => (has('requestAnimationFrame') ? requestAnimationFrame(fn) : 0);
+  let colors = {};
+  const readColors = () => {
+    const s = getComputedStyle(root);
+    const v = n => s.getPropertyValue(n).trim();
+    colors = { ink: v('--ink') || '#e9e9ea', dim: v('--dim') || '#8f8f94', faint: v('--faint') || '#55555b', date: v('--date') || '#e9cd84', military: v('--military') || '#ff8c86', dark: root.dataset.theme !== 'light' };
+  };
+  const alpha = (hex, a) => {
+    const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(hex || '');
+    return m ? `rgba(${parseInt(m[1], 16)},${parseInt(m[2], 16)},${parseInt(m[3], 16)},${a})` : `rgba(233,233,234,${a})`;
+  };
+  const mouse = { x: -1e4, y: -1e4, nx: 0, ny: 0 };
+
+  /* ---------- background field ---------- */
+  function field() {
+    const c = document.querySelector('#bg');
+    if (!c?.getContext) return;
+    const ctx = c.getContext('2d');
+    let w = 0, h = 0, pts = [];
+    const size = () => {
+      const r = devicePixelRatio || 1;
+      w = window.innerWidth; h = window.innerHeight;
+      c.width = w * r; c.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+      const n = Math.round(Math.min(90, w * h / 16000));
+      pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .12, vy: (Math.random() - .5) * .12, r: Math.random() * 1.1 + .3 }));
+    };
+    const frame = () => {
+      ctx.clearRect(0, 0, w, h);
+      const par = window.scrollY * .04;
+      for (const p of pts) {
+        p.x = (p.x + p.vx + w) % w; p.y = (p.y + p.vy + h) % h;
+        const y = (p.y - par % h + h) % h;
+        ctx.fillStyle = alpha(colors.ink, colors.dark ? .32 : .22);
+        ctx.fillRect(p.x, y, p.r, p.r);
+        const dx = p.x - mouse.x, dy = y - mouse.y, d = Math.hypot(dx, dy);
+        if (d < 160) {
+          ctx.strokeStyle = alpha(colors.ink, (1 - d / 160) * .18);
+          ctx.beginPath(); ctx.moveTo(p.x, y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      if (!reduced() && !document.hidden) raf(frame); else setTimeout(() => raf(frame), 500);
+    };
+    size();
+    addEventListener('resize', size);
+    raf(frame);
+  }
+
+  /* ---------- hero globe: orthographic wireframe with event markers ---------- */
+  // [name, lat, lon, year, label dx, label dy] — offsets keep the crowded European labels apart
+  const places = [
+    ['Versailles', 48.8, 2.1, 1919, -96, -6], ['Geneva', 46.2, 6.1, 1920, -76, 14], ['Ruhr', 51.45, 7.0, 1923, 10, -8], ['Vilna', 54.7, 25.3, 1920, 10, -8],
+    ['Åland', 60.2, 20.0, 1921, 10, -8], ['Corfu', 39.6, 19.9, 1923, -58, 16], ['Petrich', 41.4, 23.2, 1925, 10, 4], ['Mukden', 41.8, 123.4, 1931, 10, -8],
+    ['Addis Ababa', 9.0, 38.7, 1935, 10, -8], ['Washington', 38.9, -77.0, 1919, 10, -8]
+  ];
+  const arcs = [['Versailles', 'Washington'], ['Geneva', 'Mukden'], ['Geneva', 'Addis Ababa'], ['Geneva', 'Corfu'], ['Versailles', 'Ruhr']];
+  let globeToken = 0;
+  function globe(canvas) {
+    if (!canvas?.getContext) return;
+    const token = ++globeToken;
+    const ctx = canvas.getContext('2d');
+    const rad = Math.PI / 180;
+    let spin = -10, tiltX = 0, tiltY = 0, w = 0, h = 0, last = 0;
+    const size = () => {
+      const r = devicePixelRatio || 1, b = canvas.getBoundingClientRect();
+      w = b.width; h = b.height;
+      if (!w || !h) return;
+      canvas.width = w * r; canvas.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    };
+    const project = (lat, lon, R, cx, cy, lift = 1) => {
+      const lam = (lon + spin) * rad, phi = lat * rad, tilt = (22 + tiltY) * rad;
+      const x = Math.cos(phi) * Math.sin(lam);
+      const y0 = Math.sin(phi), z0 = Math.cos(phi) * Math.cos(lam);
+      const y = y0 * Math.cos(tilt) - z0 * Math.sin(tilt);
+      const z = y0 * Math.sin(tilt) + z0 * Math.cos(tilt);
+      return [cx + x * R * lift + tiltX, cy - y * R * lift, z];
+    };
+    const byName = Object.fromEntries(places.map(p => [p[0], p]));
+    const draw = t => {
+      if (token !== globeToken || !canvas.isConnected) return;
+      const dt = Math.min(64, t - (last || t)); last = t;
+      if (!reduced()) spin -= dt * .006;
+      tiltX += ((mouse.nx * 18) - tiltX) * .05; tiltY += ((mouse.ny * 8) - tiltY) * .05;
+      ctx.clearRect(0, 0, w, h);
+      const R = Math.min(w * .44, h * .42), cx = w * .55, cy = h * .47;
+      // halo
+      const g = ctx.createRadialGradient(cx, cy, R * .6, cx, cy, R * 1.35);
+      g.addColorStop(0, alpha(colors.ink, 0)); g.addColorStop(.75, alpha(colors.ink, colors.dark ? .045 : .03)); g.addColorStop(1, alpha(colors.ink, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx + tiltX, cy, R * 1.35, 0, 7); ctx.fill();
+      ctx.strokeStyle = alpha(colors.ink, .22); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx + tiltX, cy, R, 0, 7); ctx.stroke();
+      // graticule (front faces solid, back faces ghosted)
+      const line = (fn, steps) => {
+        for (const front of [false, true]) {
+          ctx.strokeStyle = alpha(colors.ink, front ? (colors.dark ? .16 : .2) : .045);
+          ctx.beginPath();
+          let pen = false;
+          for (let i = 0; i <= steps; i++) {
+            const [x, y, z] = fn(i / steps);
+            if ((z >= 0) === front) { pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y); pen = true; } else pen = false;
+          }
+          ctx.stroke();
+        }
+      };
+      for (let lon = -180; lon < 180; lon += 20) line(s => project(-88 + s * 176, lon, R, cx, cy), 60);
+      for (let lat = -60; lat <= 75; lat += 15) line(s => project(lat, -180 + s * 360, R, cx, cy), 120);
+      // orbit ring
+      ctx.strokeStyle = alpha(colors.ink, .08); ctx.setLineDash([2, 6]);
+      ctx.beginPath(); ctx.ellipse(cx + tiltX, cy, R * 1.22, R * .3, -.25, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      // arcs between linked places
+      for (const [a, b] of arcs) {
+        const v = (lat, lon) => [Math.cos(lat * rad) * Math.cos(lon * rad), Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad)];
+        const A = v(byName[a][1], byName[a][2]), B = v(byName[b][1], byName[b][2]);
+        const om = Math.acos(Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])) || 1e-6;
+        ctx.strokeStyle = alpha(colors.date, .6); ctx.beginPath();
+        let pen = false;
+        for (let i = 0; i <= 48; i++) {
+          const s = i / 48, k1 = Math.sin((1 - s) * om) / Math.sin(om), k2 = Math.sin(s * om) / Math.sin(om);
+          const P = A.map((x, j) => x * k1 + B[j] * k2);
+          const lat = Math.asin(P[2]) / rad, lon = Math.atan2(P[1], P[0]) / rad;
+          const [x, y, z] = project(lat, lon, R, cx, cy, 1 + Math.sin(Math.PI * s) * Math.min(.22, om * .12));
+          if (z > 0) { pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y); pen = true; } else pen = false;
+        }
+        ctx.stroke();
+      }
+      // markers
+      ctx.font = '300 10px "JetBrains Mono", monospace';
+      for (const [name, lat, lon, year, dx, dy] of places) {
+        const [x, y, z] = project(lat, lon, R, cx, cy);
+        if (z < 0) continue;
+        const pulse = 3 + Math.sin(t / 400 + lon) * 1.5;
+        const hot = year >= 1931;
+        ctx.fillStyle = hot ? colors.military : colors.ink;
+        ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+        ctx.strokeStyle = alpha(hot ? colors.military : colors.ink, .5 * z);
+        ctx.strokeRect(x - pulse - 2, y - pulse - 2, (pulse + 2) * 2, (pulse + 2) * 2);
+        if (z > .35 && w > 420) {
+          ctx.fillStyle = alpha(colors.ink, .75 * z);
+          ctx.fillText(`${name.toUpperCase()} · ${year}`, x + dx, y + dy);
+        }
+      }
+      raf(draw);
+    };
+    size();
+    addEventListener('resize', size);
+    raf(draw);
+  }
+
+  /* ---------- cursor ---------- */
+  function cursor() {
+    if (!fine() || reduced()) return;
+    const el = document.querySelector('.cursor');
+    if (!el?.querySelector) return;
+    const dot = el.querySelector('.cursor-dot'), ring = el.querySelector('.cursor-ring');
+    root.classList.add('has-cursor');
+    let rx = 0, ry = 0;
+    const loop = () => {
+      rx += (mouse.x - rx) * .18; ry += (mouse.y - ry) * .18;
+      dot.style.transform = `translate(${mouse.x}px,${mouse.y}px)`;
+      ring.style.transform = `translate(${rx}px,${ry}px)`;
+      raf(loop);
+    };
+    raf(loop);
+    addEventListener('pointerover', e => el.classList.toggle('is-hover', !!e.target.closest?.('a,button,summary,select,input,textarea,label,.map-node')));
+    addEventListener('pointerdown', () => el.classList.add('is-down'));
+    addEventListener('pointerup', () => el.classList.remove('is-down'));
+  }
+
+  /* ---------- heading scramble ---------- */
+  const glyphs = '▚▞▖▗▘▝◇◆ΔΞ≡#/\\_-+01';
+  function scramble(el) {
+    const final = el.textContent;
+    if (!final || reduced()) return;
+    el.setAttribute('aria-label', final);
+    const start = performance.now(), dur = Math.min(900, 280 + final.length * 22);
+    const step = now => {
+      if (!el.isConnected) return;
+      const p = Math.min(1, (now - start) / dur);
+      el.textContent = [...final].map((ch, i) => (ch === ' ' || i / final.length < p * 1.15 - .15) ? ch : glyphs[(Math.random() * glyphs.length) | 0]).join('');
+      if (p < 1) raf(step); else { el.textContent = final; el.removeAttribute('aria-label'); }
+    };
+    raf(step);
+  }
+
+  /* ---------- scroll reveal ---------- */
+  let io = null;
+  function reveal(scope) {
+    if (reduced() || !has('IntersectionObserver')) return;
+    io ||= new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    scope.querySelectorAll(':scope > .section > :is(.panel, details, .note), :scope > .panel, .tiles > *, .grid > *, .views > *, .intel > *, .event-list > details, .ladder > article').forEach((el, i) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${(i % 4) * 60}ms`;
+      io.observe(el);
+    });
+  }
+
+  /* ---------- HUD, header, clock ---------- */
+  function chrome() {
+    const head = document.querySelector('.site-head');
+    const pct = document.querySelector('#scroll-pct');
+    const onScroll = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const f = Math.min(1, Math.max(0, window.scrollY / max));
+      root.style.setProperty('--scroll', f.toFixed(4));
+      if (pct) pct.textContent = String(Math.round(f * 100)).padStart(3, '0');
+      head?.classList?.toggle('is-scrolled', window.scrollY > 8);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('pointermove', e => {
+      mouse.x = e.clientX; mouse.y = e.clientY;
+      mouse.nx = e.clientX / window.innerWidth - .5; mouse.ny = e.clientY / window.innerHeight - .5;
+    }, { passive: true });
+    const clock = document.querySelector('#clock');
+    const tick = () => { if (clock) clock.textContent = new Date().toLocaleTimeString('en-GB', { hour12: false }); };
+    tick(); setInterval(tick, 1000);
+    onScroll();
+    return onScroll;
+  }
+
+  let onScroll = () => {};
+  function init() {
+    readColors();
+    if (has('MutationObserver')) new MutationObserver(readColors).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    onScroll = chrome();
+    field();
+    cursor();
+  }
+
+  /** Called by the router after every render. */
+  function afterRender(pageId) {
+    const hud = document.querySelector('#hud-page');
+    const page = App.pages.find(p => p.id === pageId);
+    if (hud && page) hud.textContent = `${pageNumber(pageId)} / ${(page.label || pageId).toUpperCase()}`;
+    main.querySelectorAll?.('[data-scramble]').forEach(scramble);
+    reveal(main);
+    onScroll();
+  }
+
+  return { init, afterRender, globe };
+})();
+
 /* src/js/main.js */
 /* Router and global event wiring. Pages and actions are registered in pages/*.js. */
 
@@ -4730,6 +5451,7 @@ function render() {
   main.innerHTML = page.render();
   showNav();
   page.after?.();
+  FX.afterRender(page.id);
 }
 
 function route(next, id, update = true) {
@@ -4799,6 +5521,7 @@ window.addEventListener('beforeprint', () => {
 window.addEventListener('afterprint', () => printDetails.forEach(([d, open]) => d.open = open));
 
 setTheme(readStore('theme', 'dark'));
+FX.init();
 hashRoute();
 </script>
 </body>

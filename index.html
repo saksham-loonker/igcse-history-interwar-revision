@@ -2,18 +2,32 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IGCSE History | The Interwar Years</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Interwar archive · IGCSE History 0470</title>
+<meta name="description" content="Cambridge IGCSE History 0470 / 0977 revision for 2027–2028: Was the Treaty of Versailles fair? To what extent was the League of Nations a success?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050506'/%3E%3Cpath d='M16 5 27 25H5Z' fill='none' stroke='%23e9e9ea' stroke-width='2'/%3E%3Cpath d='M16 13 21 22H11Z' fill='%23e9e9ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500&family=JetBrains+Mono:wght@100;200;300;400&display=swap">
 <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress-line" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+
 <header class="site-head"><div class="frame"><div class="head-row">
-<a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">◈</span> History archive</a>
-<div class="head-tools"><label class="skip" for="topics-select">Current topic</label><select id="topics-select" aria-label="Current topic"></select><button id="theme" type="button">Light mode</button></div>
+<a class="brand" href="#home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27H3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 12 22.5 24h-13Z" fill="currentColor"/></svg>Interwar archive<sup>0470</sup></a>
+<div class="head-meta" aria-hidden="true"><span id="clock">00:00:00</span><span class="head-sep"></span><span>KQ <b>1</b>–<b>2</b></span><span class="head-sep"></span><b>EXAMS 2027–28</b></div>
+<div class="head-tools"><label class="skip" for="topics-select">Current topic</label><select id="topics-select" aria-label="Current topic"></select><button id="theme" type="button">Light</button></div>
 </div><nav id="nav" aria-label="Study pages"></nav></div></header>
 <main class="frame" id="main" tabindex="-1"></main>
-<footer><div class="frame mono">Cambridge IGCSE History · 0470 / 0977</div></footer>
+<footer><div class="frame"><span>Cambridge IGCSE History · 0470 / 0977 · Option B · KQ 1–2</span><span>Aligned to the 2027–2028 syllabus</span></div></footer>
+<div class="hud hud-bl" aria-hidden="true"><span>SCROLL</span><b id="scroll-pct">000</b><span>%</span></div>
+<div class="hud hud-br" aria-hidden="true"><span id="hud-page">00 / OVERVIEW</span><span class="hud-tick"></span></div>
 
 <!-- data (pure content — edit these to change what the app teaches) -->
 <script src="src/data/cards.js"></script>
@@ -24,10 +38,12 @@
 <script src="src/data/paper2-manchuria.js"></script>
 <script src="src/data/paper2.js"></script>
 <script src="src/data/reference.js"></script>
-<!-- app: core, then one file per page (nav order = load order), then the router -->
+<script src="src/data/exam2028.js"></script>
+<!-- app: core, then one file per page (nav order = load order), then effects and the router -->
 <script src="src/js/core.js"></script>
 <script src="src/js/pages/home.js"></script>
 <script src="src/js/pages/notes.js"></script>
+<script src="src/js/pages/recall.js"></script>
 <script src="src/js/pages/events.js"></script>
 <script src="src/js/pages/mindmap.js"></script>
 <script src="src/js/pages/timeline.js"></script>
@@ -38,6 +54,7 @@
 <script src="src/js/pages/quiz.js"></script>
 <script src="src/js/pages/reference.js"></script>
 <script src="src/js/pages/timer.js"></script>
+<script src="src/js/fx.js"></script>
 <script src="src/js/main.js"></script>
 </body>
 </html>

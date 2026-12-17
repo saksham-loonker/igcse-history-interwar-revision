@@ -12,8 +12,8 @@
 
 const syllabusMeta = {
   papers: [
-    ['Paper 1 · Structured questions', '2 h · 60 marks · 40%', 'Two Core questions (Section A) + one Depth Study question (Section B). Each: (a) 4, (b) 6, (c) 10. AO1 33% / AO2 67%.'],
-    ['Paper 2 · Document questions', '1 h 45 · 40 marks · 30%', 'One question, five parts, up to seven sources on the prescribed topic. AO3 80% / AO1 20%.'],
+    ['Paper 1 · Structured questions', '2 h · 60 marks · 40%', 'Section A: eight Core questions (four Option B — two from KQ1–3, two from KQ4–6); answer any two. Section B: one Depth Study question. Each: (a) 4, (b) 6, (c) 10. AO1 33% / AO2 67%.'],
+    ['Paper 2 · Document questions', '1 h 45 · 40 marks · 30%', 'One question, five parts, up to seven sources on the prescribed topic. AO3 80% / AO1 20%. 2028 Option B topics: Hitler’s foreign policy (June), the Cold War (November).'],
     ['Component 3 (coursework) or Paper 4', '40 marks · 30%', 'Your school chooses: coursework (up to 2000 words) or Paper 4 (alternative to coursework, 1 h).']
   ],
   aos: [

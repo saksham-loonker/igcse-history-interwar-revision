@@ -64,7 +64,8 @@ function sourceDrill() {
 }
 
 function paper2() {
-  return title('Paper 2 · Source analysis', 'League of Nations · Manchuria and Abyssinia') +
+  return title('Paper 2 · Source analysis', 'League of Nations · Manchuria and Abyssinia', '1 h 45 · 40 marks · 30%') +
+    `<p class="note"><strong>Which topic is set?</strong> Paper 2 uses one prescribed key question per series. For Option B: <strong>November 2027</strong> — Was the Treaty of Versailles fair? · <strong>June 2028</strong> — Hitler’s foreign policy · <strong>November 2028</strong> — Who was to blame for the Cold War? These League packs train the source skills (AO3) that transfer to any topic, and their content is examinable in Paper 1.</p>` +
     `<div class="controls" role="group" aria-label="Jump to a source pack">
       ${paper2Packs.map(pack => `<button data-do="paper2-jump" data-id="${E(pack.id)}">${E(pack.name)}</button>`).join('')}
     </div>` +

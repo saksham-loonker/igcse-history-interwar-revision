@@ -9,7 +9,7 @@ const read = p => readFileSync(resolve(root, p), 'utf8');
 const dataUri = p => `data:image/jpeg;base64,${readFileSync(resolve(root, p)).toString('base64')}`;
 
 let html = read('index.html');
-html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, href) => `<style>\n${read(href)}</style>`);
+html = html.replace(/<link rel="stylesheet" href="((?!https?:)[^"]+)">/g, (_, href) => `<style>\n${read(href)}</style>`);
 html = html.replace(/<!--[^]*?-->\n?/g, '');
 const scripts = [];
 html = html.replace(/<script src="([^"]+)"><\/script>\n?/g, (_, src) => { scripts.push(`/* ${src} */\n${read(src)}`); return ''; });

@@ -18,10 +18,12 @@ function focusNote(f) {
 
 function notesPage() {
   const k = syllabus.find(s => s.topic === topic) || syllabus[0];
-  return title('Revision notes · ' + k.kq, 'Organised by the official syllabus focus points — every Paper 1 question is set on one of these') +
+  return title(k.kq, 'Revision notes organised by the official focus points — every Paper 1 question is set on one of these.', `KQ ${syllabus.indexOf(k) + 1} · ${k.focus.length} focus points`) +
     `<p class="note">${E(syllabusMeta.scopeNote)}</p>` +
     block('Specified content (what can be examined)', `<div class="panel">${textList(k.specified)}</div>`) +
     block('Focus points', `<div class="controls">${k.focus.map(f => `<button class="linkbtn" data-do="scroll-focus" data-id="${f.id}">${E(f.q)}</button>`).join('')}</div>` + k.focus.map(focusNote).join('')) +
+    block('How historians see it — use a view to sharpen your judgement', `<p class="muted">Paper 1 does not require historians. But naming a view and then testing it with evidence is a fast way to show the examiner you are evaluating, not listing.</p><div class="views">${(historians[k.topic] || []).map(([who, when, claim, use]) => `<article><h4>${E(who)}</h4><span class="mono">${E(when)}</span><blockquote>${E(claim)}</blockquote><p class="use">${E(use)}</p></article>`).join('')}</div>`) +
+    block('Drill this key question', `<div class="controls"><button class="primary" data-do="recall-scope" data-id="${k.topic}">Recall drill · ${E(k.kq)}</button><button data-view="paper1">Paper 1 model answers</button><button data-view="quiz">Self-test</button></div>`) +
     `<div class="controls"><span class="muted">Switch key question:</span>${syllabus.map(s => `<button data-topic="${s.topic}" data-view="notes" ${s.topic === topic ? 'aria-pressed="true"' : ''}>${E(s.kq)}</button>`).join('')}</div>`;
 }
 

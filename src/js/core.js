@@ -36,7 +36,9 @@ let view = 'home';
 const E = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const $ = selector => main.querySelector(selector);
 const rows = () => cards.filter(c => c.topic === topic).sort((a, b) => a.sort.localeCompare(b.sort));
-const title = (name, description = '') => `<div class="titlebar"><div><h2>${E(name)}</h2>${description ? `<p class="muted">${E(description)}</p>` : ''}</div><button data-do="print">Print</button></div>`;
+const navPages = () => App.pages.filter(p => p.nav !== false);
+const pageNumber = id => String(Math.max(0, navPages().findIndex(p => p.id === id))).padStart(2, '0');
+const title = (name, description = '', tag = '') => `<div class="titlebar"><span class="sec-index">${pageNumber(view)}</span><div><h2 data-scramble>${E(name)}</h2>${description ? `<p class="muted">${E(description)}</p>` : ''}</div>${tag ? `<span class="sec-tag">${E(tag)}</span>` : ''}<button data-do="print">Print</button></div>`;
 const tone = theme => `style="--tone:var(--${theme})"`;
 const badges = values => `<span class="badge-row">${values.map(t => `<span class="badge" ${tone(t)}>${t}</span>`).join('')}</span>`;
 const jump = (id, label = cardIndex[id].title) => `<button class="linkbtn" data-event="${id}">${E(label)}</button>`;
@@ -62,7 +64,7 @@ function exercise(id, prompt, model) {
 
 /* ---------- shell: nav + theme ---------- */
 function showNav() {
-  nav.innerHTML = App.pages.filter(p => p.nav !== false).map(p => `<button data-view="${p.id}" ${p.id === view ? 'aria-current="page"' : ''}>${E(p.label)}</button>`).join('');
+  nav.innerHTML = navPages().map((p, i) => `<button data-view="${p.id}" ${p.id === view ? 'aria-current="page"' : ''}><span class="nav-index">${String(i).padStart(2, '0')}</span>${E(p.label)}</button>`).join('');
   topicSelect.innerHTML = Object.entries(topics).map(([id, t]) => `<option value="${id}">${E(t.title)}</option>`).join('');
   topicSelect.value = topic;
   topicSelect.hidden = view === 'paper2';
@@ -82,7 +84,7 @@ function showNav() {
 const themeBtn = document.querySelector('#theme');
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
-  themeBtn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+  themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+  themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   writeStore('theme', t);
-  if (typeof drawHero === 'function' && $('#hero-art')) drawHero();
 }

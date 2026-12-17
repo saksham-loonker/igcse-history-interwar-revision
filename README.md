@@ -1,14 +1,14 @@
 # IGCSE History 0470 / 0977 — The Interwar Years (1918–1936)
 
 An interactive revision app for the two Cambridge IGCSE History Core key questions on the interwar years,
-aligned to the **2024–26 and 2027–28 syllabuses**:
+aligned to the **2027–28 syllabus** (unchanged from 2024–26):
 
 1. **Was the Treaty of Versailles fair?** — the Big Three's aims, why they did not get everything they wanted,
    the impact on Germany to the end of 1923, and whether the treaty could be justified at the time.
 2. **To what extent was the League of Nations a success?** — organisation and membership, peacekeeping in the 1920s
    (Vilna, Åland, Corfu, Bulgaria), humanitarian work, and the Depression, Manchuria and Abyssinia.
 
-Paper 2 source practice here covers **Manchuria and Abyssinia**.
+Paper 2 source practice here covers **Manchuria and Abyssinia**. Note: in 2028 these key questions are examined in Paper 1; the Option B Paper 2 prescribed topics are Hitler’s foreign policy (June 2028) and the Cold War (November 2028). Versailles is the Paper 2 topic in November 2027.
 
 ## Use it
 
@@ -19,7 +19,9 @@ Paper 2 source practice here covers **Manchuria and Abyssinia**.
 
 | Page | Purpose |
 |---|---|
-| Revision notes | Every official focus point: the central argument, must-know evidence, both sides, a model judgement, traps, linked cards and practice questions |
+| Overview | Rotating event globe, verified 2027–28 exam intelligence, key questions, search, the study loop |
+| Revision notes | Every official focus point: the central argument, must-know evidence, both sides, a model judgement, traps, linked cards, practice questions, and historians’ interpretations |
+| Recall drill | 73 spaced-repetition flashcards (Leitner boxes) filterable by key question or focus point; keyboard shortcuts |
 | Event cards · Mindmap · Timeline · Link maps | 49 event cards with ranked causes/consequences, causal chains, comparison pairs and a judgement bank |
 | Exam technique | Papers, AO weightings, command words, level descriptors, eight analytical moves, sentence upgrades, paragraph anatomy, planning, must-know facts |
 | Paper 1 | 37 questions (a/b/c) covering every focus point, each with a 2-minute plan, a top-level model answer (annotated by AO), why it works, a weaker answer and the level ladder |
@@ -41,8 +43,10 @@ src/data/               pure content — edit these to change what the app teach
   paper2-manchuria.js   Manchuria primary sources, context, questions and drills
   paper2.js             Abyssinia sources, questions and drills, plus shared Paper 2 guidance
   reference.js          Fourteen Points, treaty clauses, starters, must-know facts, checklist
+  exam2028.js           verified 2027–28 exam intelligence, historians’ views, recall flashcards
 src/js/core.js          state, storage, HTML helpers, page/action registry
 src/js/pages/*.js       one file per page; each calls registerPage() and registerAction()
+src/js/fx.js            visual effects (background field, globe, cursor, scramble, reveal, HUD)
 src/js/main.js          router and event wiring
 assets/                 images (inlined by the build)
 tools/check.mjs         validates content cross-references and renders every page in a stub DOM
